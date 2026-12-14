@@ -19,7 +19,7 @@ terms:
     group: Solution concepts and game theory
     match: [common knowledge]
     definition: In the usual static Nash story, everyone knows the game structure (players, actions, payoffs), and everyone knows that everyone knows, ad infinitum. It is an idealization used to justify equilibrium reasoning, not an empirical claim about governments.
-    see: index.md#what-it-does
+    see: index.md#5-how-this-toy-responds-without-pretending-crises-are-small-world-nash
 
   - key: complete-information
     term: Complete information

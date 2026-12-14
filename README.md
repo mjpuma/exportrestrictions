@@ -16,29 +16,63 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 
 ## What it does
 
-**From Nash to export restrictions** (same payoffs, different solution concepts). Read the four-step guide below, then the cartoons. Terms with dotted underlines open short definitions.
+**From Nash to export restrictions.** The steps below build the usual static equilibrium logic, then state where it strains in food crises, then how this repository uses the same payoffs under many solution concepts anyway. Terms with dotted underlines open short definitions. The cartoons after step 4 are illustrations, not extra assumptions.
 
 #### 1. What Nash equilibrium assumes
 
-The static Nash story (Nash 1951; Osborne and Rubinstein 1994, Sec. 2.2–2.3; Fudenberg and Tirole 1991, Ch. 1) is a benchmark, not a literal description of trade policy. It posits **rational** players who maximize expected payoff, **complete information** about payoff functions and strategy sets, and **common knowledge** of the game. This toy holds payoffs fixed across Nash, QRE, level-k, and learning so differences come from the solution concept, not from reshaping the game.
+The static Nash story (Nash 1951; Osborne and Rubinstein 1994, Sec. 2.2–2.3; Fudenberg and Tirole 1991, Ch. 1) is a **small-world idealization**: finitely many players and actions, payoff functions that are **well defined** before play, **rational** maximization of expected utility, and **common knowledge** of the game (everyone knows the structure, and everyone knows that everyone knows, and so on). It is a benchmark for mutual best responses, not a claim that governments in a price spike literally satisfy those premises.
+
+In this toy, exporter \(i\) chooses a restriction share \(\Delta_i \in [0,1]\). World price \(p_w\) clears export supply and import demand. Welfare payoff \(W_i\) is a weighted sum of consumer surplus, producer surplus, rent or revenue, and penalties on high domestic prices ([equations](equations.md)). Nash asks: holding others' \(\Delta_{-i}\) and the resulting \(p_w\), could any government raise \(W_i\) by moving \(\Delta_i\) alone?
 
 #### 2. Pure Nash: best responses and no profitable deviation
 
-A **pure strategy** chooses one action for sure. A strategy profile \(s=(s_1,\ldots,s_n)\) is a **Nash equilibrium** if no player has a **profitable deviation**: for every player \(i\),
+A **pure strategy** fixes one action. Write \(u_i(s_i, s_{-i}) \equiv W_i\) at the associated market outcome. Profile \(s=(s_1,\ldots,s_n)\) is a **Nash equilibrium** if, for every player \(i\) and every alternative \(s_i'\),
 
 \[
-u_i(s_i, s_{-i}) \geq u_i(s_i', s_{-i}) \quad \text{for all alternative actions } s_i'.
+u_i(s_i, s_{-i}) \geq u_i(s_i', s_{-i}).
 \]
 
-Each \(s_i\) is then a **best response** to \(s_{-i}\). Panel 1 is the usual 2×2 intuition—highlighted cells are mutual best responses. In the export game, a pure Nash is a vector of restriction shares (or taxes) that clears the world market with no government wanting to move alone.
+Equivalently, each \(s_i\) is a **best response** to \(s_{-i}\):
+
+\[
+s_i \in \arg\max_{s_i'} u_i(s_i', s_{-i}).
+\]
+
+**Worked 2×2 example (Restrict / Open).** Suppose two exporters each choose R or O; cell \((s_1,s_2)\) lists \((u_1,u_2)\). If player 2 plays O, player 1 compares \(u_1(R,O)\) and \(u_1(O,O)\) and plays any row that is larger. Nash requires both players to be best responding at once (Panel 1). In the full model, actions are continuous shares on a grid; pure Nash is a vector \(\Delta^\ast\) that clears \(p_w\) with no profitable unilateral move ([model equations](equations.md)).
 
 #### 3. Mixed Nash: randomization and indifference
 
-If no pure profile is stable, **mixed strategies** \(\sigma_i\) assign probabilities to actions (for example restrict vs. stay open). In a **mixed-strategy Nash equilibrium**, every action in the support of \(\sigma_i\) yields the same expected payoff against \(\sigma_{-i}\)—the **indifference** condition. Panel 2 is that idea: a spinner over restrict/open, not indecision by assumption.
+A **mixed strategy** \(\sigma_i\) is a distribution over pure actions with \(\sum_{a_i} \sigma_i(a_i)=1\). Expected payoff is
 
-#### 4. Minimal math (2×2 sketch)
+\[
+\mathbb{E}[u_i \mid \sigma] = \sum_{a_1,\ldots,a_n} \Big(\prod_j \sigma_j(a_j)\Big)\, u_i(a_i, a_{-i}).
+\]
 
-Label rows for player 1 and columns for player 2; each cell lists payoffs \((u_1,u_2)\). Player 1's **best response** to column \(j\) is any row that maximizes \(u_1(\cdot,j)\). For mixing, let player 1 play Restrict with probability \(p\) and player 2 with \(q\). Indifference for player 2 between Restrict and Open gives one linear equation in \(p\); symmetry gives \(q\). The export toy solves larger games on a grid or with dedicated mixed-Nash search ([model equations](equations.md)).
+In a **mixed-strategy Nash equilibrium**, every pure action in the **support** of \(\sigma_i\) (played with positive probability) yields the same expected payoff against \(\sigma_{-i}\)—the **indifference** condition. Otherwise the player would shift probability toward the better action.
+
+**Same 2×2 with mixing.** Let player 1 play R with probability \(p\) and player 2 with \(q\). Player 2's expected payoff from R is \(p\,u_2(R,R) + (1-p)\,u_2(O,R)\); from O is \(p\,u_2(R,O) + (1-p)\,u_2(O,O)\). Mixed Nash requires these two expressions to be equal (indifference), which yields one linear equation in \(p\); symmetry gives a second equation for \(q\). Interior \(p,q \in (0,1)\) means both R and O are best responses only when randomization keeps the opponent indifferent (Panel 2). The toy also searches mixed Nash on the same payoffs when pure profiles are unstable.
+
+#### 4. Critique in crises: large worlds, fat tails, brittle rationality
+
+Several familiar objections bite hardest when harvests fail and trade policy cascades:
+
+- **Common knowledge and shared models.** Export games in spikes are not transparent auctions with a posted ruleset. Governments infer others' motives from thin signals; coordination can run through domestic politics and media narratives rather than infinite mutual knowledge (the Nash story presumes the game itself is **common knowledge**).
+- **Well-defined payoffs.** Savage's (1954) **small-world** expected-utility framework treats consequences as enumerated and comparable before uncertainty resolves. Binmore (2009) stresses that real **large-world** choice collapses rich structure into a payoff number that analysts, not nature, supply. Welfare weights \(w_C, w_P, w_R, w_V\) in this toy are exactly that kind of **provisional** political-economy encoding (`toy_export_game/configs/types.yaml` behavior types).
+- **Full rationality and equilibrium as prediction.** Taleb (2020) argues that fat-tailed shocks and convex payoffs make one-shot equilibrium predictions fragile; misspecified tails and correlation dominate once policy feeds back on prices. Food crises are the empirical setting where insulation cascades (Martin and Anderson 2012; Giordani, Rocha and Ruta 2016) matter most—and where Nash is often taught anyway as a first pass.
+
+None of this proves Nash is useless. It marks **when** to treat pure Nash as a descriptive claim versus a **mechanical** mapping from stated payoffs to one consistent profile.
+
+#### 5. How this toy responds (without pretending crises are small-world Nash)
+
+This repository is explicit that it does **not** assert common knowledge or full rationality during crises. It is a **stress-test and mechanism** map onto Agrimate's restriction channel, not a forecast of observed policy ([economic rationale](rationale.md)). Concretely:
+
+- **Multiple solution concepts on one payoff tensor.** The same \(W_i(\Delta, p_w)\) is solved under pure/mixed Nash, logit QRE, level-k, best-response dynamics, Roth–Erev learning, threshold contagion, and blended rules—not Nash hard-wired. Price amplification \(\mathcal{A}=(p_w^c-1)/(p_w^{B0}-1)\) is reported per concept \(c\) so results are **compared**, not cherry-picked ([toy results](results.md); figure below).
+- **Non-strategic baselines.** B0 (no policy), B1 (own shock only), and B2 (price-taking insulation) separate Martin–Anderson insulation from the **strategic part** \((c - B2)\). Nash can coincide with B2 when only insulators play, which is itself a diagnostic.
+- **Robustness across concepts and types.** Type mixes (insulator-only versus revenue-seeking) turn strategic interaction on or off by construction; the headline question is how much world price moves **across** concepts at fixed payoffs, not which single equilibrium is "true."
+- **Optional fat-tailed shocks.** Configurable Student-\(t\) harvest shocks (`shocks.py`) widen tails without claiming the rest of the game is descriptively accurate—one lever named in `LITERATURE.md` alongside the Nash critique.
+- **What we do not claim.** No country calibration, no equilibrium selection axiom, no proof that governments randomize as in mixed Nash. QRE and learning relax precision of best response; contagion replaces optimization with thresholds. See `README.md` §"What the model does NOT claim."
+
+**Why bother with Nash at all?** Because it is the sharp reference for mutual best responses on **given** payoffs. The export-restriction game in Panels 3–4 and the flow figure below adds harvest shock, welfare weights, and world-price feedback—then asks how amplification changes when the **solution concept** changes while payoffs stay fixed.
 
 <div class="cs-buildup-panels">
   <figure>
