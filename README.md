@@ -70,6 +70,18 @@ a forecasting model.
 
 `novelty.md` lists what may be new and the risks.
 
+![Amplification by solution concept and type mix](figures/amplification_by_concept.png)
+![Strategic part vs type mix](figures/strategic_part_vs_type_mix.png)
+![World price vs rent weight](figures/world_price_vs_wr.png)
+
+Further figures are in `figures/`: amplification vs N and vs λ, the cascade
+phase diagram, dynamic price paths, price exceedance under Gaussian and
+Student-t shocks, and Morris μ*. Morris screening shows that the largest
+player's w_r drives Nash amplification and the strategic part, λ drives
+QRE, and the assumed ban depth drives contagion. Amplification ratios are
+ill-conditioned for small shocks, where the no-policy price rise in the
+denominator is near zero.
+
 ## What the model does NOT claim
 
 - **No calibration.** Magnitudes are illustrative orders of magnitude for
