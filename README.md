@@ -16,6 +16,29 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 
 ## What it does
 
+<p><strong>From Nash to export restrictions</strong> (same payoffs, different solution concepts):</p>
+
+<div class="cs-buildup-panels" markdown="0">
+  <figure>
+    <img src="docs/assets/panel-nash-pure.png" alt="Panel 1: Pure Nash equilibrium—no government can improve its payoff by changing only its own export policy, given everyone else’s.">
+    <figcaption>1. Pure Nash</figcaption>
+  </figure>
+  <figure>
+    <img src="docs/assets/panel-nash-mixed.png" alt="Panel 2: Mixed-strategy Nash—governments may randomize over restrict versus open export shares.">
+    <figcaption>2. Mixed Nash</figcaption>
+  </figure>
+  <figure>
+    <img src="docs/assets/panel-export-game.png" alt="Panel 3: Export-restriction game—harvest shock and government welfare weights map Nash ideas onto strategic export restrictions and world price amplification.">
+    <figcaption>3. This toy model</figcaption>
+  </figure>
+</div>
+
+<p align="center">
+  <img src="docs/assets/export-game-detail.png" class="cs-explainer" alt="Detailed cartoon of the export-restriction game: exporter and importer players, welfare payoffs, harvest shock, restrict versus stay-open choices, world price clearing, and amplification versus the no-policy baseline B0.">
+</p>
+
+<p align="center"><em>Players and payoffs → shock → restrict or stay open → world price → amplification vs. baseline B0.</em></p>
+
 <p align="center">
   <img src="docs/assets/explainer-flow.png" class="cs-explainer" alt="Cartoon flow: harvest shock, then governments choose export restrictions, world grain price rises, and joint action amplifies the price move and can cascade relative to the no-policy baseline B0." width="720">
 </p>
