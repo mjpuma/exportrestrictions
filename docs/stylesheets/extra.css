@@ -1,6 +1,45 @@
 /* Header and drawer logos (Material default is 2.4rem). */
+.md-header__button.md-logo {
+  margin: 0 0.25rem;
+  padding: 0;
+}
 .md-header__button.md-logo img,
 .md-nav__button.md-logo img {
-  height: 5rem;
+  height: 5.5rem;
   width: auto;
+  max-height: none;
 }
+
+/* Glossary terms and definition bubbles (hooks/glossary.py, glossary.js) */
+.md-typeset abbr.cs-term,
+abbr.cs-term {
+  text-decoration: none;
+  border-bottom: 0.05rem dotted var(--md-default-fg-color--light);
+  cursor: help;
+  -webkit-tap-highlight-color: transparent;
+}
+abbr.cs-term:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.cs-bubble {
+  position: fixed;
+  z-index: 10;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.cs-bubble-h { font-weight: 700; margin-bottom: 0.15rem; }
+.cs-bubble-more {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.62rem;
+  color: var(--md-typeset-a-color);
+}
+@media (hover: none) { abbr.cs-term { cursor: pointer; } }

@@ -12,6 +12,8 @@ a forecasting model.
 
 **Website:** https://mjpuma.github.io/exportrestrictions/
 
+Game-theory and economics terms on the site are underlined with dots; hover, focus or tap for a short definition (full list in the [Glossary](https://mjpuma.github.io/exportrestrictions/glossary/)).
+
 ## What it does
 
 - **Market.** One commodity, N exporters and one or more importers clear a

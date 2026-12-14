@@ -1,0 +1,158 @@
+# Build-time glossary: hooks/glossary.py marks first use per section; glossary.js shows bubbles.
+groups:
+  - Solution concepts and game theory
+  - Policy instruments and the market
+  - Welfare and government motives
+  - Metrics and decomposition
+  - Dynamics and data
+
+terms:
+  - key: nash
+    term: Nash equilibrium
+    group: Solution concepts and game theory
+    match: [Nash equilibrium, pure Nash, mixed Nash, Nash]
+    definition: A strategy profile where no player can raise its payoff by changing its own action alone, given everyone else's action. The toy reports pure, mixed and grid Nash on the same payoffs.
+    see: equations.md#solution-concepts-interface
+
+  - key: qre
+    term: Logit quantal response equilibrium (QRE)
+    group: Solution concepts and game theory
+    match: [logit QRE, QRE, quantal response equilibrium]
+    definition: A noisy best-response equilibrium. Players randomise over actions with probabilities that rise with payoff; the precision parameter λ controls how close play is to a pure best response.
+    see: results.md#toy-results-illustrative
+
+  - key: level-k
+    term: Level-k reasoning
+    group: Solution concepts and game theory
+    match: [level-k, level-k reasoning, Level-k, Level-1, Level-2, Level-3]
+    definition: A cognitive hierarchy. Level 0 follows a baseline rule; each higher level best-responds to everyone playing the level below. It approximates limited strategic thinking without full Nash reasoning.
+
+  - key: best-response-dynamics
+    term: Best-response dynamics
+    group: Solution concepts and game theory
+    match: [best-response dynamics, best response dynamics, fictitious play]
+    definition: Iterated adjustment. Players take turns (or simultaneously) switching to a best response against the last round's profile. Fictitious play uses time-averaged beliefs about others' play instead of last round only.
+
+  - key: reinforcement-learning
+    term: Reinforcement learning (Roth–Erev)
+    group: Solution concepts and game theory
+    match: [reinforcement learning, Roth–Erev, Roth-Erev]
+    definition: Learning by trial and error with forgetting and experimentation. Actions that recently paid well are chosen more often, even if they are not best responses. Noise in learning can raise prices independently of strategic reasoning.
+
+  - key: contagion
+    term: Threshold contagion
+    group: Solution concepts and game theory
+    match: [threshold contagion, contagion]
+    definition: A behavioural rule, not Nash. A government restricts when enough peers already restrict or when its own shock is large enough. Cascade size and amplification follow assumed thresholds and ban depth by construction.
+
+  - key: baseline-b0
+    term: Baseline B0 (no policy)
+    group: Solution concepts and game theory
+    match: [baseline B0, B0, no-policy baseline]
+    definition: No export restriction or tax. Serves as the reference for world-price moves and for amplification denominators.
+
+  - key: baseline-b1
+    term: Baseline B1 (own-shock rule)
+    group: Solution concepts and game theory
+    match: [baseline B1, B1, own-shock rule]
+    definition: Each government reacts only to its own harvest shock, ignoring others' prices or policies. A simple non-strategic benchmark for validation comparisons.
+
+  - key: insulation-b2
+    term: Price-taking insulation (B2)
+    group: Solution concepts and game theory
+    match: [price-taking insulation, B2, Martin–Anderson insulation, insulation baseline]
+    definition: Each exporter sets policy to hit a domestic price target, taking the world price as given and iterating until consistent. This already raises the world price through collective insulation before anyone reasons about others' strategies.
+
+  - key: export-share
+    term: Export restriction share (Δ)
+    group: Policy instruments and the market
+    match: [export share, restriction share, quantity share, Δ]
+    definition: In Agrimate, the share of planned international sales withheld from exports and diverted domestically. The toy's primary action; a ban is the limit where exports go to zero (autarky).
+
+  - key: export-tax
+    term: Export tax
+    group: Policy instruments and the market
+    match: [export tax, export taxes, ad valorem tax]
+    definition: A wedge between domestic and world price. Under competition it is equivalent to a quota at the same trade volume; the toy reports tax-equivalent rates for comparison with the share instrument.
+
+  - key: export-ban
+    term: Export ban
+    group: Policy instruments and the market
+    match: [export ban, bans, autarky]
+    definition: The prohibitive restriction where no grain leaves the country at the world price. Implemented as zero exports with a domestic autarky price clearing the local market.
+
+  - key: tax-equivalent
+    term: Tax-equivalent
+    group: Policy instruments and the market
+    match: [tax-equivalent, tax equivalent]
+    definition: The ad valorem export tax that would replicate the same export volume as a given restriction share, using Agrimate's Armington mapping where applicable.
+
+  - key: walrasian-clearing
+    term: Walrasian world-price clearing
+    group: Policy instruments and the market
+    match: [Walrasian, world-price clearing, world price clearing]
+    definition: A single world price clears total export supply against import demand each period. The toy uses this reduced form; Agrimate uses posted prices, rationing and agent updates instead.
+
+  - key: amplification
+    term: Price amplification
+    group: Metrics and decomposition
+    match: [price amplification, amplification]
+    definition: How much the world price rises under a solution, relative to the no-policy baseline with the same shock. Reported as (p_w − 1) / (p_w^B0 − 1) so values near one mean “about as much as the shock alone.”
+    see: equations.md#outputs-and-amplification
+
+  - key: strategic-part
+    term: Strategic part (of amplification)
+    group: Metrics and decomposition
+    match: [strategic part, strategic interaction, strategic amplification]
+    definition: The piece of amplification that remains after subtracting price-taking insulation (B2). It appears only when types care about rent or revenue that depend on the world price, not when all governments insulate only their domestic price.
+    see: rationale.md#why-a-toy-game
+
+  - key: insulation-part
+    term: Insulation part (of amplification)
+    group: Metrics and decomposition
+    match: [insulation part, insulation effect, insulation multiplier]
+    definition: The portion (B2 − B0) of the world price rise driven by governments insulating domestic prices while taking the world price as given, without extra strategic reasoning.
+
+  - key: cascade
+    term: Policy cascade
+    group: Metrics and decomposition
+    match: [cascade, cascade size, policy cascade]
+    definition: How many exporters restrict in equilibrium, and what export-weighted share of supply is affected. Contagion rules and Nash with rent-seeking types both generate cascades; the metric is reported, not welfare-ranked.
+
+  - key: welfare-weights
+    term: Welfare weights
+    group: Welfare and government motives
+    match: [welfare weights, w_C, w_P, w_V, objective weights]
+    definition: Country-specific weights on consumer surplus, producer surplus, rent or revenue, and penalties on high domestic prices. Behaviour types in the toy are presets over these weights and instruments.
+
+  - key: consumer-surplus
+    term: Consumer surplus
+    group: Welfare and government motives
+    match: [consumer surplus, CS, ΔCS]
+    definition: Household willingness to pay for grain minus what they pay. Measured as the change from the calm reference price in the toy's payoff.
+
+  - key: producer-surplus
+    term: Producer surplus
+    group: Welfare and government motives
+    match: [producer surplus, PS, ΔPS]
+    definition: With fixed harvest, the change in farm revenue when the domestic price rises above the calm reference.
+
+  - key: rent-revenue
+    term: Rent or export revenue (w_R)
+    group: Welfare and government motives
+    match: [rent, export revenue, w_r, w_R, terms-of-trade motive, rent weight]
+    definition: Government value from tax or restriction rent. When w_R is positive, governments partly care about the world price through revenue; this activates strategic interaction in the decomposition.
+
+  - key: types
+    term: Behaviour types
+    group: Welfare and government motives
+    match: [behaviour types, behavior types, type mix, behaviour type]
+    definition: Presets tying welfare weights, instrument choice and whether a player acts at all. Insulator-only mixes zero out the strategic part of amplification; adding revenue-seeking types turns it on.
+    see: index.md#what-it-does
+
+  - key: agrimate
+    term: Agrimate
+    group: Dynamics and data
+    match: [Agrimate, SHEAF]
+    definition: The dynamic agent-based grain market model (Kuhla et al. 2025) this toy maps onto. Restrictions enter as share paths in export_restriction_dict; the toy's StrategicLayer interface documents the intended port.
+    see: integration.md
