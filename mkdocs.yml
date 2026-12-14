@@ -9,8 +9,8 @@ copyright: Text and figures CC BY 4.0; code MIT. See <a href="https://github.com
 
 theme:
   name: material
-  logo: assets/logo.png
-  favicon: assets/logo.png
+  logo: assets/site-logo.png
+  favicon: assets/site-logo.png
   features:
     - navigation.sections
     - navigation.top
@@ -38,9 +38,9 @@ extra:
       link: https://github.com/mjpuma/exportrestrictions
   metadata:
     - property: og:image
-      content: https://mjpuma.github.io/exportrestrictions/assets/logo.png
+      content: https://mjpuma.github.io/exportrestrictions/assets/site-logo.png
     - name: twitter:image
-      content: https://mjpuma.github.io/exportrestrictions/assets/logo.png
+      content: https://mjpuma.github.io/exportrestrictions/assets/site-logo.png
 
 nav:
   - Overview: index.md
@@ -58,6 +58,7 @@ nav:
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - footnotes
   - tables
   - toc:

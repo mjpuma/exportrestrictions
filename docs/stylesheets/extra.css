@@ -6,19 +6,29 @@
   align-items: flex-start;
   margin: 0.75rem 0 1.25rem;
 }
-.cs-nash-tutorial {
+.cs-nash-intro > h3,
+.cs-nash-intro > p {
   flex: 1 1 20rem;
   min-width: 0;
   max-width: 40rem;
+}
+.cs-nash-intro {
   font-size: 0.82rem;
   line-height: 1.55;
 }
-.cs-nash-tutorial h3 {
+.cs-nash-intro > h3 {
   margin: 0.85rem 0 0.35rem;
   font-size: 0.88rem;
+  flex: 1 1 100%;
+  max-width: 40rem;
 }
-.cs-nash-tutorial h3:first-child {
+.cs-nash-intro > h3:first-of-type {
   margin-top: 0;
+}
+.cs-nash-intro > .arithmatex,
+.cs-nash-intro > p {
+  flex: 1 1 100%;
+  max-width: 40rem;
 }
 .cs-nash-intro .cs-buildup-panels {
   flex: 1 1 16rem;
@@ -65,14 +75,15 @@ img.cs-explainer {
 
 /* Header and drawer logos (Material default is 2.4rem). */
 .md-header__button.md-logo {
-  margin: 0 0.25rem;
+  margin: 0.4rem 0.25rem;
   padding: 0;
+  align-self: center;
 }
 .md-header__button.md-logo img,
 .md-nav__button.md-logo img {
-  height: 3.75rem;
+  height: 3rem;
   width: auto;
-  max-height: none;
+  max-height: 3rem;
 }
 
 /* Glossary terms and definition bubbles (hooks/glossary.py, glossary.js) */
