@@ -18,7 +18,7 @@ terms:
     term: Logit quantal response equilibrium (QRE)
     group: Solution concepts and game theory
     match: [logit QRE, QRE, quantal response equilibrium]
-    definition: A noisy best-response equilibrium. Players randomise over actions with probabilities that rise with payoff; the precision parameter λ controls how close play is to a pure best response.
+    definition: A noisy best-response equilibrium. Players randomize over actions with probabilities that rise with payoff; the precision parameter λ controls how close play is to a pure best response.
     see: results.md#toy-results-illustrative
 
   - key: level-k
@@ -43,7 +43,7 @@ terms:
     term: Threshold contagion
     group: Solution concepts and game theory
     match: [threshold contagion, contagion]
-    definition: A behavioural rule, not Nash. A government restricts when enough peers already restrict or when its own shock is large enough. Cascade size and amplification follow assumed thresholds and ban depth by construction.
+    definition: A behavioral rule, not Nash. A government restricts when enough peers already restrict or when its own shock is large enough. Cascade size and amplification follow assumed thresholds and ban depth by construction.
 
   - key: baseline-b0
     term: Baseline B0 (no policy)
@@ -123,7 +123,7 @@ terms:
     term: Welfare weights
     group: Welfare and government motives
     match: [welfare weights, w_C, w_P, w_V, objective weights]
-    definition: Country-specific weights on consumer surplus, producer surplus, rent or revenue, and penalties on high domestic prices. Behaviour types in the toy are presets over these weights and instruments.
+    definition: Country-specific weights on consumer surplus, producer surplus, rent or revenue, and penalties on high domestic prices. Behavior types in the toy are presets over these weights and instruments.
 
   - key: consumer-surplus
     term: Consumer surplus
@@ -144,9 +144,9 @@ terms:
     definition: Government value from tax or restriction rent. When w_R is positive, governments partly care about the world price through revenue; this activates strategic interaction in the decomposition.
 
   - key: types
-    term: Behaviour types
+    term: Behavior types
     group: Welfare and government motives
-    match: [behaviour types, behavior types, type mix, behaviour type]
+    match: [behavior types, behavior types, type mix, behavior type]
     definition: Presets tying welfare weights, instrument choice and whether a player acts at all. Insulator-only mixes zero out the strategic part of amplification; adding revenue-seeking types turns it on.
     see: index.md#what-it-does
 

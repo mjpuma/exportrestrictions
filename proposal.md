@@ -27,7 +27,7 @@ Statements about sheaf-model or Agrimate internals are marked **[verified]** whe
 
 - **Host.** `agrimate_julia/src/AgrimateModel/`, Julia 1.6.5, Manifest pinned, no `Pkg.update()`/`Pkg.resolve()`. Run from Python by subprocess (`drivers/run.py`). [verified]
 - **Time step.** `N_year = 24` steps per year (~15.2 days), exact month tiling; supplier planning horizon `N_hor = 24`; delivery lag `N_del = 2`. A standard wheat run is `t_max = 312` (13 years). [verified `AgrimateModel.jl` l. 25–27]
-- **Units.** Quantities in 1000 t per step; prices are dimensionless indices normalised to about 1 in the baseline. [doc: `CLAUDE.md`]
+- **Units.** Quantities in 1000 t per step; prices are dimensionless indices normalized to about 1 in the baseline. [doc: `CLAUDE.md`]
 - **Indexing.** Region ids are strings (`"Russia"`, `"EU-28"`, `"Southeast Asia"`, …) from `src/regions.jl`. Agents live in `Dict{String,Producer}` and `Dict{String,Consumer}`; one supplier ("producer") and one purchaser ("consumer") per region. Crops are separate `Model` objects; Gate 1 holds them in `Dict{String,Model}` keyed `"wheat"`, `"rice"`, `"maize"`. Time is integer `t` from 1. [verified]
 - **State per supplier.** Harvest, expected harvests, storage, optimal domestic and foreign sales paths over the horizon, expected and communicated sales, offer prices, `export_restrictions[1:N_hor]`, `export_restriction`, `restricted_export`, `export_tax_factor`. [verified `agents.jl`]
 - **State per purchaser.** Storage, baseline storage path, budget, baseline budget share, demand shares across suppliers, price index, consumer price, consumption, substitution factor (Gate 1). [verified]
@@ -89,7 +89,7 @@ Rest-of-world net import demand: M(p_w) = A_R p_w^{−ε_R} − Q_R.
 
 World-price clearing: Σ_i X_i(p_w, t_i) = M(p_w).
 
-The left side is non-decreasing and the right side strictly decreasing in p_w, so the clearing price is unique and bracketable (Brent's method). Reference prices are normalised so that p_w = p_i = 1 with no shock and no policy, matching Agrimate's index.
+The left side is non-decreasing and the right side strictly decreasing in p_w, so the clearing price is unique and bracketable (Brent's method). Reference prices are normalized so that p_w = p_i = 1 with no shock and no policy, matching Agrimate's index.
 
 ### b.2 Policy space
 
@@ -105,7 +105,7 @@ Welfare changes are measured against the no-shock, no-policy reference (p = 1), 
 
   W_i(t) = w_C ΔCS_i + w_P ΔPS_i + w_R Rev_i − w_V Φ(p_i),
 
-with Φ either a level penalty (p_i − p̄_i)²₊ (as in the old SHEAF game) or a deviation penalty (p_i − 1)². All weights are per-country parameters; they are where the political economy and the typology live (§b.8). Importer welfare W_R = ΔCS_R + ΔPS_R is reported, not optimised.
+with Φ either a level penalty (p_i − p̄_i)²₊ (as in the old SHEAF game) or a deviation penalty (p_i − 1)². All weights are per-country parameters; they are where the political economy and the typology live (§b.8). Importer welfare W_R = ΔCS_R + ΔPS_R is reported, not optimized.
 
 ### b.4 Outputs
 
@@ -157,7 +157,7 @@ This keeps Agrimate's clock without importing its agents (decision D5).
 
 | Idea (source) | Fit with brief | Treatment |
 |---|---|---|
-| Blended ω rule (GATE2_FOUNDATIONS) | Fits as a concept; conflicts with the repo's choice of it as *the* behavioural rule. The brief requires robustness across concepts. | Concept 8, not the default. |
+| Blended ω rule (GATE2_FOUNDATIONS) | Fits as a concept; conflicts with the repo's choice of it as *the* behavioral rule. The brief requires robustness across concepts. | Concept 8, not the default. |
 | Nash as nested limit, not default (repo) | Agrees with the brief. | Same. |
 | Headey clock: slow types, fast actions (GAME_CLOCK) | Fits. Welfare weights are slow types; t is a fast action in the repeated version. | b.7; D4. |
 | Calm-relative stock trigger S/S_calm | Needed only in the repeated version. | Contagion and B1 triggers use it there. |

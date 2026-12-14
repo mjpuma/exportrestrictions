@@ -28,7 +28,7 @@ Facts verified in sheaf-model (see `proposal.md` §a):
 
 | Toy | Agrimate |
 |---|---|
-| Player | An Agrimate region (not a country) with a behaviour type from the typology |
+| Player | An Agrimate region (not a country) with a behavior type from the typology |
 | Action Δ_i | `export_restriction_dict[(t + n, region)] = Δ` for n = 0 … expiry − t |
 | `MarketState` | End-of-(t−1) observation variables: harvest, producer and consumer storage, domestic and foreign sales, consumer price, trade flows, previous restriction, plus the calm run's storage and price at the same step |
 | Shock in the stage game | Calm-relative availability 1 − S/S^calm (the Gate 2 beta signal). This is an assumption; see question 2 |
@@ -45,7 +45,7 @@ experiments. A file-exchange process at every step is possible but slow
 ## What carries over and what does not
 
 - **Carries over:**
-  - behaviour types and objective weights;
+  - behavior types and objective weights;
   - the decision rules (insulation, Nash best response, QRE, level-k,
     contagion);
   - the analytic checks (zero shock means no restriction; pure insulators
@@ -57,7 +57,7 @@ experiments. A file-exchange process at every step is possible but slow
     Agrimate needs its own price-response estimate, for example from the
     supplier's inverse demand.
   - Myopic stock release. The toy's stocks are a release rule, not
-    Agrimate's optimised storage.
+    Agrimate's optimized storage.
 
 ## Open questions for PIK (Kuhla, Otto, Kubiczek)
 

@@ -35,7 +35,7 @@ restricts even in calm markets (p_w 1.039).
 - Strategic complementarity in export policy: Giordani, Rocha & Ruta 2016.
 
 **Restated by type mix (user direction, 2026-12-14).** Players are now
-defined by behaviour-type presets (`toy_export_game/configs/types.yaml`,
+defined by behavior-type presets (`toy_export_game/configs/types.yaml`,
 provisional until the wheat policy typology is agreed). The result becomes:
 *strategic amplification depends on the mix of types.* In a symmetric
 four-exporter market with a 25 % shock to one exporter, the strategic part
@@ -50,7 +50,7 @@ all four players also restrict in calm markets. A restriction moves
 (p_w − p)X from producers to rent holders. With w_r < w_p, that transfer
 costs (w_p − w_r) of itself, at first order, against the terms-of-trade
 gain. So "is revenue valued like producer income?" (export-tax revenue to
-the treasury versus quota rents to licence holders) is a first-order
+the treasury versus quota rents to license holders) is a first-order
 typology question.
 
 **Why it matters.** The "strategic interaction" component of any
@@ -74,7 +74,7 @@ domestic price.
 **What is new.** Two diagnostics:
 - **Insulation multiplier:** the joint B2 price rise divided by the sum of
   unilateral B2 rises. It is 1.109 at w_r = 0.
-- **Behavioural reinforcement:** extra tonnage withheld when all insulate
+- **Behavioral reinforcement:** extra tonnage withheld when all insulate
   together versus one at a time. It is about 0 at w_r = 0 and −12.7
   thousand t at w_r = 1.
 
@@ -83,7 +83,7 @@ withheld supply. Nobody withholds more because others do. Yet the
 tax-equivalent rates do rise with others' restrictions: 0.065 → 0.084 for
 the shocked exporter and 0.140 → 0.148 for the consumer-sensitive one. So
 a complementarity measured in policy rates, the object Giordani et al.
-regress, can coexist with zero behavioural interaction in quantities.
+regress, can coexist with zero behavioral interaction in quantities.
 
 **Closest prior.**
 - Giordani, Rocha & Ruta 2016, which finds strategic complementarity in
@@ -128,7 +128,7 @@ bans. Bouët & Laborde 2012 use mechanistic rules, Gouel 2016 a fully
 rational repeated game, and Baake & Huck 2013 Nash with a trader.
 
 **Why it matters.** The spread across concepts measures how much a
-conclusion about amplification depends on the behavioural assumption,
+conclusion about amplification depends on the behavioral assumption,
 which is the model-uncertainty point the brief asks for.
 
 **Risks.**
@@ -136,7 +136,7 @@ which is the model-uncertainty point the brief asks for.
   depth Δ_on and the thresholds, so it is a scenario, not a finding.
 - QRE's extra amplification is noise around a dominant strategy, not
   strategic.
-- Without calibration to behaviour (AMIS/OECD, IFPRI tracker) the
+- Without calibration to behavior (AMIS/OECD, IFPRI tracker) the
   comparison is descriptive only.
 
 ## N4. Quantity-share action matched to Agrimate's Δ, with a Bhagwati tax-equivalent for reporting

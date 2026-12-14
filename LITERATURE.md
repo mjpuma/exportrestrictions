@@ -1,12 +1,12 @@
-# Literature: what each modelling choice rests on
+# Literature: what each modeling choice rests on
 
 Citations were checked on 2026-12-14 against Crossref, OpenAlex, IDEAS/RePEc
-and publisher or catalogue pages by a separate checking pass. The status
+and publisher or catalog pages by a separate checking pass. The status
 column says what was found. "Corrected" means the draft reference was wrong
 and is fixed here. Relevance notes come from abstracts or summaries that were
 actually read. Where only secondary sources were read, the note says so.
 
-## Modelling choices and their grounding
+## Modeling choices and their grounding
 
 | Choice in the toy | Where in code | Grounding |
 |---|---|---|

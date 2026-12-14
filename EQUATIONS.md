@@ -32,7 +32,7 @@ World-price clearing:
 \sum_i X_i(p_w, t_i) = M(p_w).
 \]
 
-Reference prices are normalised so \(p_w = p_i = 1\) with no shock and no policy.
+Reference prices are normalized so \(p_w = p_i = 1\) with no shock and no policy.
 
 ## Government objective
 
@@ -48,7 +48,7 @@ Rev_i = t_i p_i X_i = (p_w - p_i) X_i,
 W_i(t) = w_C \Delta CS_i + w_P \Delta PS_i + w_R Rev_i - w_V \Phi(p_i),
 \]
 
-with \(\Phi\) a penalty on the domestic price above a target. Importer welfare \(W_R = \Delta CS_R + \Delta PS_R\) is reported, not optimised.
+with \(\Phi\) a penalty on the domestic price above a target. Importer welfare \(W_R = \Delta CS_R + \Delta PS_R\) is reported, not optimized.
 
 ## Outputs and amplification
 

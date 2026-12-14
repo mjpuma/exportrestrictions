@@ -9,7 +9,7 @@ Agrimate (Kuhla, Kubiczek & Otto 2025) models export restrictions as **quantity 
 This repository is a reduced-form stage game that:
 
 - uses the same \(\Delta\) action and tax-equivalent reporting where possible;
-- encodes **behaviour types** (insulation-only, revenue-seeking, inactive) rather than one representative government;
+- encodes **behavior types** (insulation-only, revenue-seeking, inactive) rather than one representative government;
 - solves the **same payoff tensor** under Nash, QRE, level-\(k\), learning, contagion and non-strategic baselines;
 - decomposes price amplification into a **Martin–Anderson insulation channel** (B2 − B0) and a **strategic part** (concept − B2).
 

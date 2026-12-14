@@ -22,7 +22,7 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 - **Actions.** Each exporter withholds a share Δ of its free exports, as
   Agrimate does; a ban is autarky. An export tax is available for
   comparison, and the tax-equivalent is always reported.
-- **Players and types.** Players are defined by **behaviour types**
+- **Players and types.** Players are defined by **behavior types**
   (`configs/types.yaml`). A type sets:
   - the objective weights on consumer surplus, producer surplus, rent or
     revenue (`w_r`) and a penalty on the domestic price above a target;
@@ -63,9 +63,9 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 3. **The rent motive switches on sharply** as w_r approaches w_p. A
    restriction moves (p_w − p)X from producers to rent holders, so it costs
    (w_p − w_r) of that transfer. Whether revenue is valued like producer
-   income (government tax revenue versus licence rents) is therefore a
+   income (government tax revenue versus license rents) is therefore a
    first-order typology question. No single headline w_r is fixed.
-4. **The joint-versus-unilateral multiplier is not behaviour.** With
+4. **The joint-versus-unilateral multiplier is not behavior.** With
    insulators only, the ratio of the joint price rise to the sum of
    unilateral rises (1.11) is price convexity. Nobody withholds more tonnage
    because others restrict, yet tax-equivalent rates rise with others'
@@ -94,9 +94,9 @@ denominator is near zero.
 
 - **No calibration.** Magnitudes are illustrative orders of magnitude for
   wheat, not estimates for any country, and type presets are placeholders.
-- **No Agrimate behaviour.** Clearing is Walrasian, unlike Agrimate's
+- **No Agrimate behavior.** Clearing is Walrasian, unlike Agrimate's
   posted prices and rationing, and stocks follow a release rule, not
-  optimised storage. Results do not transfer to Agrimate without the port
+  optimized storage. Results do not transfer to Agrimate without the port
   and checks in `INTEGRATION.md`.
 - **No empirical validation yet.** The validation design is pre-registered,
   but no data have been scored.
@@ -133,7 +133,7 @@ results are deterministic given the config.
 |---|---|
 | `toy_export_game/markets.py`, `markets2.py` | Clearing, one and two commodities |
 | `toy_export_game/payoffs.py` | Welfare and the explicit `Game` with its payoff tensor |
-| `toy_export_game/types.py`, `typology.py`, `configs/types.yaml` | Behaviour types and players |
+| `toy_export_game/types.py`, `typology.py`, `configs/types.yaml` | Behavior types and players |
 | `toy_export_game/solvers/` | Solution concepts |
 | `toy_export_game/metrics.py`, `analysis.py` | Decomposition and closed forms |
 | `toy_export_game/policies.py`, `shocks.py`, `dynamics.py`, `strategic_layer.py` | Strategy sets and conversions, shocks, repeated game, host interface |

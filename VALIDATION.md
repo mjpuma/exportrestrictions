@@ -21,7 +21,7 @@ and lagged prices.
 | 2010–11 (test) | 2010-07 to 2011-06 |
 | 2022 (test) | 2022-02 to 2022-12 |
 
-2023 rice is added only if rice is in scope. Behaviour types and thresholds
+2023 rice is added only if rice is in scope. Behavior types and thresholds
 are fitted on 2007–08 only.
 
 **Pass rule.** The model beats the non-strategic baseline only if both

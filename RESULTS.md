@@ -10,7 +10,7 @@ All magnitudes below come from the default experiment configs in `toy_export_gam
 
 3. **The rent motive switches on sharply** as \(w_r\) approaches \(w_p\). Whether revenue is valued like producer income is a first-order typology question (`figures/world_price_vs_wr.png`).
 
-4. **The joint-versus-unilateral multiplier is not behaviour.** With insulators only, the ratio of the joint price rise to the sum of unilateral rises (about 1.11 in the default config) is **price convexity**, not extra withholding because others restrict (`novelty.md` N2).
+4. **The joint-versus-unilateral multiplier is not behavior.** With insulators only, the ratio of the joint price rise to the sum of unilateral rises (about 1.11 in the default config) is **price convexity**, not extra withholding because others restrict (`novelty.md` N2).
 
 5. **Off-equilibrium concepts mostly measure their assumptions.** QRE and reinforcement learning raise prices through noise. Contagion amplification (about 2.9 in the default run) follows assumed ban depth and thresholds.
 
