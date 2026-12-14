@@ -83,10 +83,12 @@ The stage game is replayed each step on the current state.
 
 ## Solution concepts (interface)
 
-All solvers read a common payoff tensor or call `payoff(profile)`:
+All solvers read a common payoff tensor or call `payoff(profile)`. The website **modeling portfolio** develops each approach with equations and cartoons:
+
+- [Nash benchmark](approach-nash.md) · [Logit QRE](approach-qre.md) · [Level-k](approach-levelk.md) · [Learning](approach-learning.md) · [Contagion](approach-contagion.md)
 
 1. **Baselines:** B0 (no policy), B1 (own-shock rule), B2 (price-taking insulation).
-2. **Pure and mixed Nash** on a grid or continuous best responses.
+2. **Pure and mixed Nash** on a grid or continuous best responses (benchmark).
 3. **Logit QRE** with homotopy in \(\lambda\).
 4. **Level-\(k\)** best responses.
 5. **Learning:** best-response dynamics, fictitious play, Roth–Erev reinforcement.

@@ -11,22 +11,22 @@ terms:
     term: Nash equilibrium
     group: Solution concepts and game theory
     match: [Nash equilibrium, pure Nash, mixed Nash, mixed-strategy Nash, Nash]
-    definition: A strategy profile where no player can raise its payoff by changing its own action alone, given everyone else's action. The toy reports pure, mixed and grid Nash on the same payoffs.
-    see: equations.md#solution-concepts-interface
+    definition: "The benchmark concept in this repository — no player can raise its payoff by changing its own action alone, given everyone else's action. The toy reports pure, mixed and grid Nash on the same payoffs as QRE, level-k, learning, and contagion."
+    see: approach-nash.md
 
   - key: common-knowledge
     term: Common knowledge
     group: Solution concepts and game theory
     match: [common knowledge]
     definition: In the usual static Nash story, everyone knows the game structure (players, actions, payoffs), and everyone knows that everyone knows, ad infinitum. It is an idealization used to justify equilibrium reasoning, not an empirical claim about governments.
-    see: index.md#5-how-this-toy-responds-without-pretending-crises-are-small-world-nash
+    see: approach-nash.md#4-where-the-benchmark-strains-in-crises
 
   - key: complete-information
     term: Complete information
     group: Solution concepts and game theory
     match: [complete information, complete-information]
     definition: Each player knows the payoff functions and strategy sets of all players. Uncertainty about harvests or beliefs is modeled outside the stage game, or by other concepts (for example QRE or level-k) that relax full rationality.
-    see: index.md#what-it-does
+    see: index.md#modeling-portfolio
 
   - key: best-response
     term: Best response
@@ -58,31 +58,35 @@ terms:
     group: Solution concepts and game theory
     match: [logit QRE, QRE, quantal response equilibrium]
     definition: A noisy best-response equilibrium. Players randomize over actions with probabilities that rise with payoff; the precision parameter λ controls how close play is to a pure best response.
-    see: results.md#toy-results-illustrative
+    see: approach-qre.md
 
   - key: level-k
     term: Level-k reasoning
     group: Solution concepts and game theory
     match: [level-k, level-k reasoning, Level-k, Level-1, Level-2, Level-3]
     definition: A cognitive hierarchy. Level 0 follows a baseline rule; each higher level best-responds to everyone playing the level below. It approximates limited strategic thinking without full Nash reasoning.
+    see: approach-levelk.md
 
   - key: best-response-dynamics
     term: Best-response dynamics
     group: Solution concepts and game theory
-    match: [best-response dynamics, best response dynamics, fictitious play]
+    match: [best-response dynamics, best response dynamics, adaptive dynamics, fictitious play]
     definition: Iterated adjustment. Players take turns (or simultaneously) switching to a best response against the last round's profile. Fictitious play uses time-averaged beliefs about others' play instead of last round only.
+    see: approach-learning.md
 
   - key: reinforcement-learning
     term: Reinforcement learning (Roth–Erev)
     group: Solution concepts and game theory
     match: [reinforcement learning, Roth–Erev, Roth-Erev]
     definition: Learning by trial and error with forgetting and experimentation. Actions that recently paid well are chosen more often, even if they are not best responses. Noise in learning can raise prices independently of strategic reasoning.
+    see: approach-learning.md
 
   - key: contagion
     term: Threshold contagion
     group: Solution concepts and game theory
-    match: [threshold contagion, contagion]
+    match: [threshold contagion, contagion, imitation spillovers, imitation]
     definition: A behavioral rule, not Nash. A government restricts when enough peers already restrict or when its own shock is large enough. Cascade size and amplification follow assumed thresholds and ban depth by construction.
+    see: approach-contagion.md
 
   - key: baseline-b0
     term: Baseline B0 (no policy)
@@ -187,7 +191,7 @@ terms:
     group: Welfare and government motives
     match: [behavior types, behaviour types, type mix, behavior type, behaviour type]
     definition: Presets tying welfare weights, instrument choice and whether a player acts at all. Insulator-only mixes zero out the strategic part of amplification; adding revenue-seeking types turns it on.
-    see: index.md#what-it-does
+    see: index.md#modeling-portfolio
 
   - key: agrimate
     term: Agrimate

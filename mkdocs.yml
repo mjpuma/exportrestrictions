@@ -44,6 +44,12 @@ extra:
 
 nav:
   - Overview: index.md
+  - Modeling portfolio:
+    - Nash (benchmark): approach-nash.md
+    - Logit QRE: approach-qre.md
+    - Level-k: approach-levelk.md
+    - Learning and adaptive dynamics: approach-learning.md
+    - Threshold contagion: approach-contagion.md
   - Glossary: glossary.md
   - Economic rationale: rationale.md
   - Model equations: equations.md

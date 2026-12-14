@@ -19,13 +19,30 @@ PAGES = {
     "VALIDATION.md": "validation.md",
     "proposal.md": "proposal.md",
     "reproduce.md": "reproduce.md",
+    "approach-nash.md": "approach-nash.md",
+    "approach-qre.md": "approach-qre.md",
+    "approach-levelk.md": "approach-levelk.md",
+    "approach-learning.md": "approach-learning.md",
+    "approach-contagion.md": "approach-contagion.md",
 }
 
+DOCS_LINK_FIXUPS = (
+    ('src="docs/assets/', 'src="assets/'),
+    ("](README.md", "](index.md"),
+    ("](EQUATIONS.md", "](equations.md"),
+    ("](RESULTS.md", "](results.md"),
+    ("](LITERATURE.md", "](literature.md"),
+)
+
+
+def prepare_for_mkdocs(text: str) -> str:
+    for old, new in DOCS_LINK_FIXUPS:
+        text = text.replace(old, new)
+    return text
+
+
 for src, dst in PAGES.items():
-    text = (ROOT / src).read_text(encoding="utf-8")
-    if src == "README.md":
-        # GitHub README uses docs/assets/; MkDocs pages live under docs/.
-        text = text.replace('src="docs/assets/', 'src="assets/')
+    text = prepare_for_mkdocs((ROOT / src).read_text(encoding="utf-8"))
     (ROOT / "docs" / dst).write_text(text, encoding="utf-8")
 for name in ("LICENSE", "LICENSE-CC-BY-4.0.md"):
     shutil.copyfile(ROOT / name, ROOT / "docs" / name)
