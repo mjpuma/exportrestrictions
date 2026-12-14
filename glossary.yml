@@ -146,7 +146,7 @@ terms:
   - key: types
     term: Behavior types
     group: Welfare and government motives
-    match: [behavior types, behavior types, type mix, behavior type]
+    match: [behavior types, behaviour types, type mix, behavior type, behaviour type]
     definition: Presets tying welfare weights, instrument choice and whether a player acts at all. Insulator-only mixes zero out the strategic part of amplification; adding revenue-seeking types turns it on.
     see: index.md#what-it-does
 
