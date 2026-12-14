@@ -1,6 +1,6 @@
 r"""Contagion (threshold) rule and the blended reactive-strategic rule.
 
-Contagion follows the threshold model of collective behaviour (Granovetter
+Contagion follows the threshold model of collective behavior (Granovetter
 1978; on networks Watts 2002) and the empirical finding that a restriction
 by one exporter raises the probability that others restrict (Giordani,
 Rocha and Ruta 2016). Agent i restricts at intensity Δ^on when any trigger

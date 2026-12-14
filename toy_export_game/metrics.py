@@ -17,7 +17,7 @@ insulation and p^c the price under solution concept c.
   price effect exceeds the sum of unilateral effects. Two sources are
   reported separately: the convexity of the world price in withheld
   supply (present even when no government changes its choice), and
-  behavioural reinforcement (a government restricting more when others
+  behavioral reinforcement (a government restricting more when others
   restrict), measured by comparing each government's joint and unilateral
   B2 restriction. Cf. the multiplier of Giordani, Rocha and Ruta (2016).
 
@@ -50,7 +50,7 @@ class Baselines:
     unilateral_exports: np.ndarray
 
     @property
-    def behavioural_reinforcement(self) -> float:
+    def behavioral_reinforcement(self) -> float:
         """Extra withholding (1000 t) when all insulate jointly vs one at a time."""
         return float((self.unilateral_exports - self.exports_b2).sum())
 

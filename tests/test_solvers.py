@@ -163,4 +163,4 @@ def test_summary_fields(game):
     assert r["amplification"] > 1.0
     assert r["insulation_part"] == pytest.approx(r["amplification"] - 1.0, abs=1e-6)
     assert b.insulation_multiplier > 1.0
-    assert b.behavioural_reinforcement == pytest.approx(0.0, abs=1.0)
+    assert b.behavioral_reinforcement == pytest.approx(0.0, abs=1.0)

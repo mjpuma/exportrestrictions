@@ -11,7 +11,7 @@ cells = [
     ("md", """# Exploring the toy export-restriction game
 
 Illustrative, uncalibrated magnitudes (1000 t, price index 1 = calm). Every
-cell is deterministic. Players are defined by behaviour types
+cell is deterministic. Players are defined by behavior types
 (`toy_export_game/configs/types.yaml`, provisional)."""),
     ("code", """import numpy as np, matplotlib.pyplot as plt
 from toy_export_game.payoffs import Game
@@ -31,7 +31,7 @@ for s in (NoPolicy(), PriceTakingInsulation(), PureNash(), LevelK(1), LevelK(2),
 for r in rows:
     print('%-32s p=%.4f  A=%.3f  strategic=%+.3f  cascade=%.2f' % r)
 print('insulation multiplier', round(base.insulation_multiplier, 3),
-      '| behavioural reinforcement (1000 t)', round(base.behavioural_reinforcement, 3))"""),
+      '| behavioral reinforcement (1000 t)', round(base.behavioral_reinforcement, 3))"""),
     ("md", """With only insulating types, Nash equals price-taking insulation (B2): the
 strategic part is zero. QRE and contagion differ for non-strategic reasons
 (noise; assumed ban depth)."""),

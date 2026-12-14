@@ -1,4 +1,4 @@
-"""Common interface for behavioural solution concepts.
+"""Common interface for behavioral solution concepts.
 
 Every concept maps a :class:`~toy_export_game.payoffs.Game` to a
 :class:`Solution`. Pure concepts return a profile Δ; mixed concepts return a

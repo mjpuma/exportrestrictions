@@ -1,6 +1,6 @@
-# Behaviour-type presets (PROVISIONAL).
+# Behavior-type presets (PROVISIONAL).
 #
-# Players are defined by behaviour type, not by country. These presets are
+# Players are defined by behavior type, not by country. These presets are
 # placeholders until the wheat policy typology drafted in the Project store
 # (docs/wheat-policy-typology.md) is agreed; replace or extend them there and
 # keep the field names. Weights enter

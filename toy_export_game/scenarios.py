@@ -1,6 +1,6 @@
 """Stylized scenarios (illustrative, not calibrated).
 
-Players take their objectives from behaviour-type presets
+Players take their objectives from behavior-type presets
 (:mod:`toy_export_game.typology`, ``configs/types.yaml``). Magnitudes are
 wheat-like orders of magnitude in 1000 t per marketing year; they are not
 estimates for any country.

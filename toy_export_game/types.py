@@ -20,7 +20,7 @@ class Weights:
 
     ``w_r`` weights the quota rent (p_w - p_i) X_i created by a quantity
     restriction. It is 0 by default because an Agrimate restriction raises
-    no revenue and the rent accrues to whoever holds the export licences.
+    no revenue and the rent accrues to whoever holds the export licenses.
     With ``w_r > 0`` a large exporter has a terms-of-trade motive to restrict
     even without a shock (Johnson 1953).
     """
@@ -36,8 +36,8 @@ INSTRUMENTS = ("share", "tax", "none")
 
 
 @dataclass(frozen=True)
-class BehaviourType:
-    """A behaviour type: the slow, per-run part of a player (the Headey clock).
+class BehaviorType:
+    """A behavior type: the slow, per-run part of a player (the Headey clock).
 
     Players are defined by type, not by country (sheaf-model
     ``diagnostics/GATE2_TYPOLOGY.md``; the wheat typology is drafted in

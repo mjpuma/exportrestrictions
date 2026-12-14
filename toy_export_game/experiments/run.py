@@ -75,7 +75,7 @@ def concept_table(game, solvers, rng, with_unilateral=True):
         r["label"], r["seconds"] = name, time.perf_counter() - t
         rows.append(r)
     extra = dict(pw_b0=base.pw_b0, pw_b2=base.pw_b2, insulation_multiplier=base.insulation_multiplier,
-                 behavioural_reinforcement=base.behavioural_reinforcement if with_unilateral else None)
+                 behavioral_reinforcement=base.behavioral_reinforcement if with_unilateral else None)
     return rows, extra
 
 

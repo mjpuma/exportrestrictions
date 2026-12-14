@@ -1,4 +1,4 @@
-"""Behaviour types and config-built players.
+"""Behavior types and config-built players.
 
 A player is a (name, type, size) triple. The type supplies the objective
 weights, the instrument and whether the player acts; the size (production,
@@ -20,12 +20,12 @@ from typing import Any, Mapping
 import yaml
 
 from .markets import Market
-from .types import BehaviourType, Exporter, Importer, Weights
+from .types import BehaviorType, Exporter, Importer, Weights
 
 DEFAULT_TYPES = "default"
 
 
-def load_types(source: str | Path | Mapping = DEFAULT_TYPES) -> dict[str, BehaviourType]:
+def load_types(source: str | Path | Mapping = DEFAULT_TYPES) -> dict[str, BehaviorType]:
     """Read type presets from the packaged default, a YAML path or a mapping."""
     if isinstance(source, Mapping):
         raw = source
@@ -33,7 +33,7 @@ def load_types(source: str | Path | Mapping = DEFAULT_TYPES) -> dict[str, Behavi
         raw = yaml.safe_load(resources.files("toy_export_game").joinpath("configs/types.yaml").read_text())
     else:
         raw = yaml.safe_load(Path(source).read_text())
-    out: dict[str, BehaviourType] = {}
+    out: dict[str, BehaviorType] = {}
     for role, key in (("exporter", "exporters"), ("importer", "importers")):
         for name, spec in (raw.get(key) or {}).items():
             if name in out:
@@ -41,11 +41,11 @@ def load_types(source: str | Path | Mapping = DEFAULT_TYPES) -> dict[str, Behavi
             spec = dict(spec)
             w = Weights(**spec.pop("weights", {}))
             active = spec.pop("active", role == "exporter")
-            out[name] = BehaviourType(name=name, role=role, weights=w, active=active, **spec)
+            out[name] = BehaviorType(name=name, role=role, weights=w, active=active, **spec)
     return out
 
 
-def make_exporter(name: str, t: BehaviourType, production: float, exports: float, eps_d: float = 0.2,
+def make_exporter(name: str, t: BehaviorType, production: float, exports: float, eps_d: float = 0.2,
                   **override: Any) -> Exporter:
     if t.role != "exporter":
         raise ValueError(f"{name}: type {t.name} is not an exporter type")
@@ -54,13 +54,13 @@ def make_exporter(name: str, t: BehaviourType, production: float, exports: float
     return Exporter(name, production, exports, eps_d, w, instrument, t.name)
 
 
-def make_importer(name: str, t: BehaviourType, consumption: float, production: float, eps_d: float = 0.2) -> Importer:
+def make_importer(name: str, t: BehaviorType, consumption: float, production: float, eps_d: float = 0.2) -> Importer:
     if t.role != "importer":
         raise ValueError(f"{name}: type {t.name} is not an importer type")
     return Importer(name, consumption, production, eps_d, t.name, t.active)
 
 
-def build_market(cfg: Mapping, types: Mapping[str, BehaviourType] | None = None) -> Market:
+def build_market(cfg: Mapping, types: Mapping[str, BehaviorType] | None = None) -> Market:
     """Market from a scenario mapping.
 
     ``cfg`` keys: ``types`` (optional source for :func:`load_types`),
@@ -96,8 +96,8 @@ def type_mix(market: Market) -> dict[str, float]:
     return mix
 
 
-def _type(types: Mapping[str, BehaviourType], name: str) -> BehaviourType:
+def _type(types: Mapping[str, BehaviorType], name: str) -> BehaviorType:
     try:
         return types[name]
     except KeyError:
-        raise KeyError(f"unknown behaviour type {name!r}; known: {sorted(types)}") from None
+        raise KeyError(f"unknown behavior type {name!r}; known: {sorted(types)}") from None

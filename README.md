@@ -16,6 +16,12 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 
 ## What it does
 
+<p align="center">
+  <img src="docs/assets/explainer-flow.png" class="cs-explainer" alt="Cartoon flow: harvest shock, then governments choose export restrictions, world grain price rises, and joint action amplifies the price move and can cascade relative to the no-policy baseline B0." width="720">
+</p>
+
+<p align="center"><em>Harvest shock → governments restrict exports → world price rises → amplification and cascade (versus baseline B0, no policy).</em></p>
+
 - **Market.** One commodity, N exporters and one or more importers clear a
   world price. A two-commodity version couples wheat and maize through the
   Gate 1 budget-share term η = ξρε (`markets2.py`).
