@@ -1,0 +1,126 @@
+# toy_export_game
+
+A small, standalone model of grain export restrictions as a game between
+governments. It is built to map onto the Agrimate trade model (Kuhla,
+Kubiczek & Otto 2025) and its SHEAF extensions. It is a toy for exploring
+mechanisms and comparing solution concepts on one set of payoffs. It is not
+a forecasting model.
+
+## What it does
+
+- **Market.** One commodity, N exporters and one or more importers clear a
+  world price. A two-commodity version couples wheat and maize through the
+  Gate 1 budget-share term η = ξρε (`markets2.py`).
+- **Actions.** Each exporter withholds a share Δ of its free exports, as
+  Agrimate does; a ban is autarky. An export tax is available for
+  comparison, and the tax-equivalent is always reported.
+- **Players and types.** Players are defined by **behaviour types**
+  (`configs/types.yaml`). A type sets:
+  - the objective weights on consumer surplus, producer surplus, rent or
+    revenue (`w_r`) and a penalty on the domestic price above a target;
+  - the instrument (share, tax or none);
+  - whether the player acts at all.
+
+  Importers can be typed too, and are passive by default. The presets are
+  **provisional** until the wheat policy typology is agreed.
+- **Solution concepts.** The same payoff tensor is solved by:
+  - no policy (B0), an own-shock rule (B1) and price-taking insulation (B2);
+  - pure, grid and two-player mixed Nash;
+  - logit QRE;
+  - level-k;
+  - best-response dynamics, fictitious play and Roth–Erev reinforcement;
+  - threshold contagion, and a contagion/best-response blend.
+- **Outputs.** World price, amplification against B0, its split into an
+  insulation part (B2) and a strategic part (concept − B2), cascade size,
+  trade lost and welfare by player.
+- **Repeated version** (`dynamics.py`): 24 steps per year with stocks and
+  region-specific harvest dates.
+- **Integration and checks.**
+  - `StrategicLayer` interface: see `INTEGRATION.md`.
+  - Data loaders and a pre-registered out-of-sample rule: see
+    `VALIDATION.md`.
+  - Morris and Sobol sensitivity analysis.
+
+## Main results so far (illustrative magnitudes)
+
+1. **With only insulating types, strategic amplification is zero.** A
+   government that cares only about its own domestic price has a dominant
+   target price, so Nash = price-taking insulation = level-k (as k grows) =
+   best-response dynamics, under the share and the tax alike (closed form in
+   `analysis.py`).
+2. **The strategic part depends on the mix of types.** It appears only with
+   types that value the world price through rent or revenue. In a symmetric
+   four-exporter market with a 25 % shock, it is 0, 0.02, 0.11, 0.20 and 0.29
+   with 0–4 revenue-seeking players.
+3. **The rent motive switches on sharply** as w_r approaches w_p. A
+   restriction moves (p_w − p)X from producers to rent holders, so it costs
+   (w_p − w_r) of that transfer. Whether revenue is valued like producer
+   income (government tax revenue versus licence rents) is therefore a
+   first-order typology question. No single headline w_r is fixed.
+4. **The joint-versus-unilateral multiplier is not behaviour.** With
+   insulators only, the ratio of the joint price rise to the sum of
+   unilateral rises (1.11) is price convexity. Nobody withholds more tonnage
+   because others restrict, yet tax-equivalent rates rise with others'
+   restrictions.
+5. **Off-equilibrium concepts mostly measure their assumptions.** QRE and
+   reinforcement learning raise prices through noise. Contagion's
+   amplification (about 2.9) is set by the assumed ban depth and thresholds.
+6. **Coarse grids change who restricts** when w_r > 0 (2 versus 4 players),
+   so continuous best responses are always checked.
+
+`novelty.md` lists what may be new and the risks.
+
+## What the model does NOT claim
+
+- **No calibration.** Magnitudes are illustrative orders of magnitude for
+  wheat, not estimates for any country, and type presets are placeholders.
+- **No Agrimate behaviour.** Clearing is Walrasian, unlike Agrimate's
+  posted prices and rationing, and stocks follow a release rule, not
+  optimised storage. Results do not transfer to Agrimate without the port
+  and checks in `INTEGRATION.md`.
+- **No empirical validation yet.** The validation design is pre-registered,
+  but no data have been scored.
+- **No equilibrium selection or welfare-optimal policy.** Multiple
+  equilibria are reported, not ranked.
+- **No forward-looking governments.** In the repeated version governments
+  are myopic, stocks do not respond to prices and decisions are retaken each
+  step.
+- **No active importers.** Importer tariff cuts (Giordani et al. 2016) are
+  typed but not yet solvable.
+- **Amplification includes calm-state restrictions** for w_r > 0, because
+  such types restrict even without a shock. Compare with the calm Nash price
+  in `wr_sweep`.
+
+## Use
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e '.[experiments,notebook,test]'
+pytest
+python -m toy_export_game.experiments.run --all --out results
+python -m toy_export_game.experiments.sensitivity --out results/sensitivity
+python notebooks/build_notebook.py
+```
+
+Units follow Agrimate: 1000 t; prices are indices equal to 1 in the calm
+state. Every experiment is seeded, there is no global random state, and
+results are deterministic given the config.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `toy_export_game/markets.py`, `markets2.py` | Clearing, one and two commodities |
+| `toy_export_game/payoffs.py` | Welfare and the explicit `Game` with its payoff tensor |
+| `toy_export_game/types.py`, `typology.py`, `configs/types.yaml` | Behaviour types and players |
+| `toy_export_game/solvers/` | Solution concepts |
+| `toy_export_game/metrics.py`, `analysis.py` | Decomposition and closed forms |
+| `toy_export_game/policies.py`, `shocks.py`, `dynamics.py`, `strategic_layer.py` | Strategy sets and conversions, shocks, repeated game, host interface |
+| `toy_export_game/data/`, `validation/` | Loaders and out-of-sample scoring |
+| `toy_export_game/experiments/` | Configs, runner, figures, sensitivity |
+| `notebooks/` | Exploration notebook |
+| `LITERATURE.md`, `INTEGRATION.md`, `VALIDATION.md`, `novelty.md`, `proposal.md` | Documentation |
+
+License: MIT for code (to be confirmed when the public repository is
+created). Agrimate is CC-BY 4.0 (Zenodo 14022004); no Agrimate code is
+included.

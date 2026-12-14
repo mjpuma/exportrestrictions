@@ -1,0 +1,14 @@
+site_name: toy_export_game
+site_description: A toy game of grain export restrictions, built to map onto Agrimate.
+docs_dir: docs
+theme:
+  name: readthedocs
+nav:
+  - Home: index.md
+  - Literature: literature.md
+  - Novelty: novelty.md
+  - Integration with Agrimate: integration.md
+  - Validation design: validation.md
+  - Proposal: proposal.md
+markdown_extensions:
+  - tables
