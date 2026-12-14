@@ -33,6 +33,16 @@ The left side is non-decreasing and the right side strictly decreasing in
 p_w, so the clearing price is unique; it is found by vectorised bisection
 in log p_w. Reference prices are 1 (Agrimate's world-price index scale).
 
+For comparison the market also supports an ad valorem export tax as the
+action (``action="tax"``, t_i = a_i t_max, p_i = p_w/(1 + t_i)). At a fixed
+instrument level the two differ in how other governments' restrictions
+reach i's domestic price: under a fixed share they move p_i through
+F_i(p_w); under a fixed tax they pass through one-for-one in proportion.
+This matters for rule-based and noisy concepts that hold instruments
+fixed (contagion, QRE, learning paths); cf. the non-equivalence of tariffs
+and quotas under retaliation (Rodriguez 1974). Equilibrium outcomes can
+coincide: see :func:`toy_export_game.analysis.domestic_targeting_note`.
+
 This is a reduced form. Agrimate itself has no Walrasian clearing: its
 suppliers post offer prices and ration requests, and its world price is an
 export-weighted index of transaction prices.
@@ -76,7 +86,11 @@ class Outcome:
 class Market:
     """World market for one commodity: N exporters plus an aggregate importer."""
 
-    def __init__(self, exporters: Sequence[Exporter], importer: Importer):
+    def __init__(self, exporters: Sequence[Exporter], importer: Importer, action: str = "share", t_max: float = 1.0):
+        if action not in ("share", "tax"):
+            raise ValueError("action must be 'share' (Agrimate quantity share) or 'tax'")
+        self.action = action
+        self.t_max = float(t_max)
         self.exporters = tuple(exporters)
         self.importer = importer
         self.names = tuple(e.name for e in self.exporters)
@@ -110,8 +124,22 @@ class Market:
         pw = np.asarray(pw, float)
         return self.A_R * pw ** (-self.eps_R) - self.Q_R
 
+    def with_action(self, action: str, t_max: float | None = None) -> "Market":
+        return Market(self.exporters, self.importer, action, self.t_max if t_max is None else t_max)
+
+    def exports(self, pw, a, Q) -> np.ndarray:
+        """Exports for actions ``a`` in [0, 1].
+
+        share: X = (1 - a) F(p_w), Agrimate's quantity restriction.
+        tax:   t = a t_max, X = max{0, Q - D(p_w / (1 + t))}.
+        """
+        if self.action == "share":
+            return (1.0 - a) * self.free_exports(pw, Q)
+        pw = np.asarray(pw, float)[..., None]
+        return np.maximum(0.0, Q - self.A * (pw / (1.0 + a * self.t_max)) ** (-self.eps))
+
     def excess_supply(self, pw, delta, Q) -> np.ndarray:
-        return ((1.0 - delta) * self.free_exports(pw, Q)).sum(-1) - self.import_demand(pw)
+        return self.exports(pw, delta, Q).sum(-1) - self.import_demand(pw)
 
     def clear_price(self, delta, shock=0.0) -> np.ndarray:
         """Unique world price for each profile in ``delta`` (shape batch + (N,))."""
@@ -136,7 +164,7 @@ class Market:
         pw = np.asarray(pw, float)
         Q = np.broadcast_to(self.production(shock), delta.shape)
         F = self.free_exports(pw, Q)
-        X = (1.0 - delta) * F
+        X = self.exports(pw, delta, Q)
         D = Q - X
         p_dom = (D / self.A) ** (-1.0 / self.eps)
         return Outcome(pw=pw, Q=Q, F=F, X=X, D=D, p_dom=p_dom, M=self.import_demand(pw))
