@@ -12,7 +12,7 @@ play or reinforcement learning to export-restriction decisions, and none
 that splits a price spike into insulation and strategic-interaction parts.
 See `LITERATURE.md` for the verified references.
 
-## N1. With a domestic-price objective, "strategic" amplification is zero, and the instrument does not matter
+## N1. Strategic amplification depends on the mix of types: zero for pure insulators, whatever the instrument
 
 **What is new.** If a government's welfare depends on policy only through
 its own domestic price (consumer and producer surplus plus a penalty on
@@ -34,13 +34,23 @@ restricts even in calm markets (p_w 1.039).
 - Collective-action insulation: Martin & Anderson 2012.
 - Strategic complementarity in export policy: Giordani, Rocha & Ruta 2016.
 
+**Restated by type mix (user direction, 2026-12-14).** Players are now
+defined by behaviour-type presets (`toy_export_game/configs/types.yaml`,
+provisional until the wheat policy typology is agreed). The result becomes:
+*strategic amplification depends on the mix of types.* In a symmetric
+four-exporter market with a 25 % shock to one exporter, the strategic part
+of amplification is 0, 0.021, 0.109, 0.197 and 0.286 for zero to four
+revenue-seeking players (w_r = 1, tax instrument) among insulating ones
+(w_r = 0). A market of pure insulators has no strategic part at all. No
+single headline w_r is fixed; the w_r sweep stays as an experiment.
+
 **Why it matters.** The "strategic interaction" component of any
-decomposition is identified only by the rent or terms-of-trade weight.
-Agrimate restrictions raise no revenue (Kuhla et al. 2025, Eq. 4a–b), so a
-pure insulation objective inside Agrimate would give a Nash layer that is
-observationally identical to a rule-based insulation layer. The modelling
-choice of w_r is therefore the substantive assumption, not the solution
-concept.
+decomposition is identified only by the presence of types with a
+world-price (rent or revenue) motive. Agrimate restrictions raise no
+revenue (Kuhla et al. 2025, Eq. 4a–b), so a population of pure insulators
+inside Agrimate would give a Nash layer observationally identical to a
+rule-based insulation layer. The typology, not the solution concept, is
+the substantive assumption.
 
 **Risks.** This is probably a known targeting result in another guise:
 with fixed supply and a separable objective, a dominant strategy is
