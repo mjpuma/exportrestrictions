@@ -1,0 +1,54 @@
+# Behaviour-type presets (PROVISIONAL).
+#
+# Players are defined by behaviour type, not by country. These presets are
+# placeholders until the wheat policy typology drafted in the Project store
+# (docs/wheat-policy-typology.md) is agreed; replace or extend them there and
+# keep the field names. Weights enter
+#   W = w_c dCS + w_p dPS + w_r R - w_v A (p - p_target)_+^2
+# where R is the quota rent or export-tax revenue (the world-price motive).
+# Instruments: share (Agrimate quantity share), tax (export tax), none.
+# Importer types are passive unless active: true (reserved; not yet solvable).
+
+exporters:
+  insulating_large:
+    description: Large exporter that insulates domestic consumers once prices pass a target.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 2.0, p_target: 1.10}
+    instrument: share
+    source: GATE2_TYPOLOGY big exporter + sensitive consumers; Martin & Anderson (2012)
+  open_large:
+    description: Large exporter with insensitive consumers; rarely restricts.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 0.2, p_target: 1.30}
+    instrument: share
+    source: GATE2_TYPOLOGY big exporter, export-dependent farmers
+  lean_neighbor:
+    description: Smaller export-dependent exporter with moderate consumer concern.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 1.0, p_target: 1.10}
+    instrument: share
+    source: GATE2_TYPOLOGY small exporter
+  consumer_protective:
+    description: Big producer, small exporter, very sensitive consumers.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 5.0, p_target: 1.05}
+    instrument: share
+    source: GATE2_TYPOLOGY sensitive consumers; Anderson & Nelgen (2012)
+  revenue_seeking_large:
+    description: Large exporter that also values the export rent or tax revenue (terms-of-trade motive).
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 1.0, w_v: 2.0, p_target: 1.10}
+    instrument: tax
+    source: Johnson (1953); Gouel (2016) terms-of-trade objective
+  committed_open:
+    description: Exporter bound not to restrict (rules or reputation); never acts.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 0.0, p_target: 1.10}
+    instrument: none
+    source: placeholder for a WTO-disciplined or reliability-focused type
+
+importers:
+  passive_importer:
+    description: Importing region that does not change policy within the episode.
+    active: false
+    source: default (decision D3 baseline)
+  insulating_importer:
+    description: Importer that cuts tariffs to hold its domestic price (reserved; not yet solvable).
+    active: true
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 2.0, p_target: 1.10}
+    instrument: tax
+    source: Giordani, Rocha & Ruta (2016); Anderson & Nelgen (2012)

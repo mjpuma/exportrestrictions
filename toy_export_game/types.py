@@ -32,12 +32,45 @@ class Weights:
     p_target: float = 1.10
 
 
+INSTRUMENTS = ("share", "tax", "none")
+
+
+@dataclass(frozen=True)
+class BehaviourType:
+    """A behaviour type: the slow, per-run part of a player (the Headey clock).
+
+    Players are defined by type, not by country (sheaf-model
+    ``diagnostics/GATE2_TYPOLOGY.md``; the wheat typology is drafted in
+    ``docs/wheat-policy-typology.md`` of the Project store). A type fixes the
+    objective weights, the instrument and whether the player acts at all.
+
+    ``instrument``: "share" (Agrimate's quantity share Δ), "tax" (ad valorem
+    export tax) or "none" (never restricts). Importer types are passive by
+    default; ``active=True`` is reserved for insulating importers.
+    """
+
+    name: str
+    role: str = "exporter"  # "exporter" | "importer"
+    weights: Weights = field(default_factory=Weights)
+    instrument: str = "share"
+    active: bool = True
+    description: str = ""
+    source: str = ""
+
+    def __post_init__(self):
+        if self.role not in ("exporter", "importer"):
+            raise ValueError(f"type {self.name}: role must be exporter or importer")
+        if self.instrument not in INSTRUMENTS:
+            raise ValueError(f"type {self.name}: instrument must be one of {INSTRUMENTS}")
+
+
 @dataclass(frozen=True)
 class Exporter:
     """One exporting government and its market.
 
     ``production`` is reference output Q̄ and ``exports`` reference exports
-    X̄ at p = 1, so domestic demand at p = 1 is A = Q̄ - X̄.
+    X̄ at p = 1, so domestic demand at p = 1 is A = Q̄ - X̄. ``instrument``
+    None means the market's default action.
     """
 
     name: str
@@ -45,6 +78,8 @@ class Exporter:
     exports: float
     eps_d: float = 0.2
     weights: Weights = field(default_factory=Weights)
+    instrument: str | None = None
+    type_name: str | None = None
 
     @property
     def demand_scale(self) -> float:
@@ -56,12 +91,17 @@ class Exporter:
 
 @dataclass(frozen=True)
 class Importer:
-    """Aggregate rest of world. Net import demand M(p) = A_R p^-eps - Q_R."""
+    """An importing region (or the aggregate rest of world). M(p) = A p^-eps - Q.
+
+    Passive by default: it does not choose a policy.
+    """
 
     name: str = "rest_of_world"
     consumption: float = 400_000.0
     production: float = 341_000.0
     eps_d: float = 0.2
+    type_name: str | None = None
+    active: bool = False
 
 
 @dataclass(frozen=True)
