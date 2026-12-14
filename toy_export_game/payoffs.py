@@ -77,8 +77,9 @@ def exporter_welfare(market: Market, out: Outcome) -> Welfare:
 
 
 def importer_welfare(market: Market, out: Outcome) -> np.ndarray:
-    """dCS_R + dPS_R for the rest of the world (reported, not optimised)."""
-    return delta_cs(market.A_R, market.eps_R, out.pw) + market.Q_R * (out.pw - 1.0)
+    """dCS_j + dPS_j for every (passive) importer, shape (..., R); reported, not optimised."""
+    pw = np.asarray(out.pw, float)[..., None]
+    return delta_cs(market.A_R, market.eps_R, pw) + market.Q_R * (pw - 1.0)
 
 
 class Game:
@@ -106,13 +107,21 @@ class Game:
     def outcome(self, delta) -> Outcome:
         return self.market.clear(delta, self.shock)
 
+    def agent_welfare(self, out) -> np.ndarray:
+        """Payoff of every agent at an outcome; subclasses with other markets override."""
+        return exporter_welfare(self.market, out).W
+
+    def importer_welfare(self, out) -> np.ndarray:
+        """Total importer welfare change per profile."""
+        return importer_welfare(self.market, out).sum(-1)
+
     def payoff(self, delta) -> np.ndarray:
         """Payoff W_i for every agent, for a batch of profiles (..., N)."""
-        return exporter_welfare(self.market, self.outcome(delta)).W
+        return self.agent_welfare(self.outcome(delta))
 
     def payoff_price_taking(self, delta, pw) -> np.ndarray:
         """Payoffs when every government takes the world price as given."""
-        return exporter_welfare(self.market, self.market.outcome_at(pw, delta, self.shock)).W
+        return self.agent_welfare(self.market.outcome_at(pw, delta, self.shock))
 
     def world_price(self, delta) -> np.ndarray:
         return self.market.clear_price(delta, self.shock)
@@ -169,10 +178,10 @@ class Game:
             WR = np.empty(prof.shape[0])
             for s in range(0, prof.shape[0], chunk):
                 out = self.outcome(prof[s : s + chunk])
-                U[s : s + chunk] = exporter_welfare(self.market, out).W
+                U[s : s + chunk] = self.agent_welfare(out)
                 P[s : s + chunk] = out.pw
                 Xt[s : s + chunk] = out.X.sum(-1)
-                WR[s : s + chunk] = importer_welfare(self.market, out)
+                WR[s : s + chunk] = self.importer_welfare(out)
             self._tensor = np.moveaxis(U.reshape((K,) * N + (N,)), -1, 0)
             self._tensor_pw = P.reshape((K,) * N)
             self._tensor_x = Xt.reshape((K,) * N)

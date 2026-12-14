@@ -78,13 +78,17 @@ def baselines(game: Game, with_unilateral: bool = True) -> Baselines:
     return Baselines(b0.pw, b2.pw, x0, b2.delta, uni, x_b2, x_uni)
 
 
+def _can_act(game: Game) -> np.ndarray:
+    return np.asarray(getattr(game.market, "can_act", np.ones(game.n_agents)), float)
+
+
 def summarize(game: Game, sol: Solution, base: Baselines) -> dict:
     rise0 = base.pw_b0 - 1.0
     amp = (sol.pw - 1.0) / rise0 if abs(rise0) > 1e-12 else float("nan")
     amp_b2 = (base.pw_b2 - 1.0) / rise0 if abs(rise0) > 1e-12 else float("nan")
     w = game.export_weights
     if sol.is_mixed:
-        p_on = np.array([s[game.grid > DELTA_MIN].sum() for s in sol.mixed])
+        p_on = np.array([s[game.grid > DELTA_MIN].sum() for s in sol.mixed]) * _can_act(game)
         U = game.payoff_tensor()
         welfare = np.array([expected_value(U[i], sol.mixed) for i in range(game.n_agents)])
         exports = expected_value(game.exports_tensor(), sol.mixed)
@@ -94,9 +98,9 @@ def summarize(game: Game, sol: Solution, base: Baselines) -> dict:
     else:
         p_on = (sol.delta > DELTA_MIN).astype(float)
         out = game.outcome(sol.delta[None, :])
-        welfare = exporter_welfare(game.market, out).W[0]
+        welfare = game.agent_welfare(out)[0]
         exports = float(out.X.sum())
-        w_row = float(importer_welfare(game.market, out)[0])
+        w_row = float(np.sum(game.importer_welfare(out)[0]))
         tax = out.tax_equivalent[0]
         F = out.F[0]
         share = np.where(F > 0, 1.0 - out.X[0] / np.where(F > 0, F, 1.0), 0.0)

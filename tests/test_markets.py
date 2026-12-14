@@ -68,7 +68,7 @@ def test_linear_symmetric_closed_form_price():
     for d in (0.0, 0.3, 0.7):
         delta = np.full(3, d)
         f = lambda p: 3 * (1 - d) * max(0.0, m.Qbar[0] - m.A[0] * p ** (-m.eps[0])) - (
-            m.A_R * p ** (-m.eps_R) - m.Q_R
+            m.A_R[0] * p ** (-m.eps_R[0]) - m.Q_R[0]
         )
         assert m.clear_price(delta) == pytest.approx(brentq(f, 0.5, 20.0, xtol=1e-14), rel=1e-10)
 

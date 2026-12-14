@@ -1,7 +1,7 @@
 r"""One-commodity world market with quantity export restrictions.
 
 Exporter i (reference output Q̄_i, reference exports X̄_i, domestic demand
-elasticity ε_i) faces a production shock s_i:
+elasticity ε_i) faces a production shortfall s_i < 1 (negative for a bumper harvest):
 
 .. math::
 
@@ -22,8 +22,9 @@ planned international sales is moved to the domestic market):
 Δ_i = 1 is a ban (autarky). The tax-equivalent is t_i = p_w / p_i - 1
 (tariff-quota equivalence under competition, Bhagwati 1965).
 
-The rest of the world has net import demand
-M(p_w) = A_R p_w^{-ε_R} - Q_R, and the world price clears
+Importers j (typed, passive by default; an aggregate rest of world is one
+importer) have net import demand M_j(p_w) = A_j p_w^{-ε_j} - Q_j, with
+M = Σ_j M_j, and the world price clears
 
 .. math::
 
@@ -41,7 +42,7 @@ F_i(p_w); under a fixed tax they pass through one-for-one in proportion.
 This matters for rule-based and noisy concepts that hold instruments
 fixed (contagion, QRE, learning paths); cf. the non-equivalence of tariffs
 and quotas under retaliation (Rodriguez 1974). Equilibrium outcomes can
-coincide: see :func:`toy_export_game.analysis.domestic_targeting_note`.
+coincide: see :mod:`toy_export_game.analysis`.
 
 This is a reduced form. Agrimate itself has no Walrasian clearing: its
 suppliers post offer prices and ration requests, and its world price is an
@@ -84,27 +85,40 @@ class Outcome:
 
 
 class Market:
-    """World market for one commodity: N exporters plus an aggregate importer."""
+    """World market for one commodity: N exporters plus one or more passive importers."""
 
-    def __init__(self, exporters: Sequence[Exporter], importer: Importer, action: str = "share", t_max: float = 1.0):
+    def __init__(
+        self,
+        exporters: Sequence[Exporter],
+        importer: Importer | Sequence[Importer],
+        action: str = "share",
+        t_max: float = 1.0,
+    ):
         if action not in ("share", "tax"):
             raise ValueError("action must be 'share' (Agrimate quantity share) or 'tax'")
         self.action = action
         self.t_max = float(t_max)
         self.exporters = tuple(exporters)
-        self.importer = importer
+        inst = [e.instrument or action for e in self.exporters]
+        self.is_tax = np.array([x == "tax" for x in inst])
+        self.can_act = np.array([x != "none" for x in inst], float)
+        self.importers = (importer,) if isinstance(importer, Importer) else tuple(importer)
+        if any(m.active for m in self.importers):
+            raise NotImplementedError(
+                "active importers (insulating tariff cuts, Giordani et al. 2016) are not in the stage game yet"
+            )
         self.names = tuple(e.name for e in self.exporters)
         self.Qbar = np.array([e.production for e in self.exporters], float)
         self.Xbar = np.array([e.exports for e in self.exporters], float)
         self.A = self.Qbar - self.Xbar
         self.eps = np.array([e.eps_d for e in self.exporters], float)
-        self.A_R = float(importer.consumption)
-        self.Q_R = float(importer.production)
-        self.eps_R = float(importer.eps_d)
+        self.A_R = np.array([m.consumption for m in self.importers], float)
+        self.Q_R = np.array([m.production for m in self.importers], float)
+        self.eps_R = np.array([m.eps_d for m in self.importers], float)
         if np.any(self.A <= 0) or np.any(self.Xbar < 0):
             raise ValueError("need 0 <= exports < production for every exporter")
-        if self.A_R <= self.Q_R:
-            raise ValueError("rest of world must be a net importer at p = 1")
+        if self.A_R.sum() <= self.Q_R.sum():
+            raise ValueError("importers together must import at p = 1")
 
     @property
     def n(self) -> int:
@@ -112,8 +126,8 @@ class Market:
 
     def production(self, shock) -> np.ndarray:
         s = np.broadcast_to(np.asarray(shock, float), (self.n,))
-        if np.any(s < 0) or np.any(s >= 1):
-            raise ValueError("shock must lie in [0, 1)")
+        if np.any(s >= 1):
+            raise ValueError("shock must be < 1 (negative values are bumper harvests)")
         return self.Qbar * (1.0 - s)
 
     def free_exports(self, pw, Q) -> np.ndarray:
@@ -121,22 +135,38 @@ class Market:
         return np.maximum(0.0, Q - self.A * pw ** (-self.eps))
 
     def import_demand(self, pw) -> np.ndarray:
-        pw = np.asarray(pw, float)
+        return self.import_demand_by_importer(pw).sum(-1)
+
+    def import_demand_by_importer(self, pw) -> np.ndarray:
+        pw = np.asarray(pw, float)[..., None]
         return self.A_R * pw ** (-self.eps_R) - self.Q_R
 
+    @property
+    def importer(self) -> Importer:
+        if len(self.importers) != 1:
+            raise AttributeError("market has several importers; use .importers")
+        return self.importers[0]
+
     def with_action(self, action: str, t_max: float | None = None) -> "Market":
-        return Market(self.exporters, self.importer, action, self.t_max if t_max is None else t_max)
+        """Same market with every exporter using ``action`` (per-type instruments are overridden)."""
+        from dataclasses import replace
+
+        ex = [replace(e, instrument=None if e.instrument != "none" else "none") for e in self.exporters]
+        return Market(ex, self.importers, action, self.t_max if t_max is None else t_max)
 
     def exports(self, pw, a, Q) -> np.ndarray:
-        """Exports for actions ``a`` in [0, 1].
+        """Exports for actions ``a`` in [0, 1], per exporter instrument.
 
         share: X = (1 - a) F(p_w), Agrimate's quantity restriction.
         tax:   t = a t_max, X = max{0, Q - D(p_w / (1 + t))}.
+        none:  the action is ignored (a is zeroed in ``_check_delta``).
         """
-        if self.action == "share":
-            return (1.0 - a) * self.free_exports(pw, Q)
-        pw = np.asarray(pw, float)[..., None]
-        return np.maximum(0.0, Q - self.A * (pw / (1.0 + a * self.t_max)) ** (-self.eps))
+        share = (1.0 - a) * self.free_exports(pw, Q)
+        if not self.is_tax.any():
+            return share
+        p = np.asarray(pw, float)[..., None]
+        tax = np.maximum(0.0, Q - self.A * (p / (1.0 + a * self.t_max)) ** (-self.eps))
+        return np.where(self.is_tax, tax, share)
 
     def excess_supply(self, pw, delta, Q) -> np.ndarray:
         return self.exports(pw, delta, Q).sum(-1) - self.import_demand(pw)
@@ -179,4 +209,4 @@ class Market:
             raise ValueError(f"delta must end in axis of length {self.n}, got {delta.shape}")
         if np.any(delta < -1e-12) or np.any(delta > 1 + 1e-12):
             raise ValueError("restriction shares must lie in [0, 1]")
-        return np.clip(delta, 0.0, 1.0)
+        return np.clip(delta, 0.0, 1.0) * self.can_act
