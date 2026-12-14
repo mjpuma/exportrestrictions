@@ -1,3 +1,32 @@
+/* Nash tutorial text beside cartoon panels on the overview */
+.cs-nash-intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin: 0.75rem 0 1.25rem;
+}
+.cs-nash-tutorial {
+  flex: 1 1 20rem;
+  min-width: 0;
+  max-width: 40rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.cs-nash-tutorial h3 {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 0.88rem;
+}
+.cs-nash-tutorial h3:first-child {
+  margin-top: 0;
+}
+.cs-nash-intro .cs-buildup-panels {
+  flex: 1 1 16rem;
+  margin: 0;
+  align-self: center;
+  justify-content: center;
+}
+
 /* Three-panel Nash build-up on the overview */
 .cs-buildup-panels {
   display: flex;

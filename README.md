@@ -16,7 +16,28 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
 
 ## What it does
 
-<p><strong>From Nash to export restrictions</strong> (same payoffs, different solution concepts):</p>
+<p><strong>From Nash to export restrictions</strong> (same payoffs, different solution concepts). Read the four-step guide beside the cartoons; terms with dotted underlines open short definitions.</p>
+
+<div class="cs-nash-intro" markdown="1">
+<div class="cs-nash-tutorial" markdown="1">
+
+### 1. What Nash equilibrium assumes
+
+The static Nash story (Nash 1951; Osborne and Rubinstein 1994, Sec. 2.2–2.3; Fudenberg and Tirole 1991, Ch. 1) is a benchmark, not a literal description of trade policy. It posits **rational** players who maximize expected payoff, **complete information** about payoff functions and strategy sets, and **common knowledge** of the game. This toy holds payoffs fixed across Nash, QRE, level-k, and learning so differences come from the solution concept, not from reshaping the game.
+
+### 2. Pure Nash: best responses and no profitable deviation
+
+A **pure strategy** chooses one action for sure. A strategy profile is a **Nash equilibrium** if no player has a **profitable deviation**: each player's action is a **best response** to the others. Panel 1 is the usual 2×2 intuition—highlighted cells are mutual best responses. In the export game, a pure Nash is a vector of restriction shares (or taxes) that clears the world market with no government wanting to move alone.
+
+### 3. Mixed Nash: randomization and indifference
+
+If no pure profile is stable, **mixed strategies** let a player randomize over actions (for example restrict vs. stay open). In a **mixed-strategy Nash equilibrium**, every action played with positive probability must yield the same expected payoff against opponents' strategies—the **indifference** condition. Panel 2 is that idea: a spinner over restrict/open, not indecision by assumption.
+
+### 4. Minimal math (2×2 sketch)
+
+Write payoffs in a matrix with rows for player 1 and columns for player 2 (each cell lists \(u_1, u_2\)). Player 1's **best response** to column \(j\) is any row that maximizes \(u_1\). Nash requires both players to be best responding. For mixing, let player 1 play Restrict with probability \(p\) and player 2 with \(q\). Indifference for player 2 between Restrict and Open gives one linear equation in \(p\); symmetry gives \(q\). The export toy solves larger games on a grid or with dedicated mixed-Nash search ([model equations](equations.md)).
+
+</div>
 
 <div class="cs-buildup-panels" markdown="0">
   <figure>
@@ -31,6 +52,7 @@ Game-theory and economics terms on the site are underlined with dots; hover, foc
     <img src="docs/assets/panel-export-game.png" alt="Panel 3: Export-restriction game—harvest shock and government welfare weights map Nash ideas onto strategic export restrictions and world price amplification.">
     <figcaption>3. This toy model</figcaption>
   </figure>
+</div>
 </div>
 
 <p align="center">

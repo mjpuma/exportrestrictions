@@ -10,9 +10,48 @@ terms:
   - key: nash
     term: Nash equilibrium
     group: Solution concepts and game theory
-    match: [Nash equilibrium, pure Nash, mixed Nash, Nash]
+    match: [Nash equilibrium, pure Nash, mixed Nash, mixed-strategy Nash, Nash]
     definition: A strategy profile where no player can raise its payoff by changing its own action alone, given everyone else's action. The toy reports pure, mixed and grid Nash on the same payoffs.
     see: equations.md#solution-concepts-interface
+
+  - key: common-knowledge
+    term: Common knowledge
+    group: Solution concepts and game theory
+    match: [common knowledge]
+    definition: In the usual static Nash story, everyone knows the game structure (players, actions, payoffs), and everyone knows that everyone knows, ad infinitum. It is an idealization used to justify equilibrium reasoning, not an empirical claim about governments.
+    see: index.md#what-it-does
+
+  - key: complete-information
+    term: Complete information
+    group: Solution concepts and game theory
+    match: [complete information, complete-information]
+    definition: Each player knows the payoff functions and strategy sets of all players. Uncertainty about harvests or beliefs is modeled outside the stage game, or by other concepts (for example QRE or level-k) that relax full rationality.
+    see: index.md#what-it-does
+
+  - key: best-response
+    term: Best response
+    group: Solution concepts and game theory
+    match: [best response, best responses]
+    definition: An action (or mixed strategy) that maximizes a player's payoff given the other players' strategies. A pure Nash equilibrium is a profile where every player's action is a best response to the others.
+    see: equations.md#solution-concepts-interface
+
+  - key: profitable-deviation
+    term: Profitable deviation
+    group: Solution concepts and game theory
+    match: [profitable deviation, profitable deviations]
+    definition: A unilateral change of strategy that raises a player's payoff, holding everyone else's strategy fixed. Nash equilibrium rules out profitable deviations for every player.
+
+  - key: mixed-strategy
+    term: Mixed strategy
+    group: Solution concepts and game theory
+    match: [mixed strategy, mixed strategies]
+    definition: A probability distribution over a player's pure actions. Expected payoff is averaged over that distribution and opponents' play. Governments may restrict with some probability in a mixed-strategy Nash equilibrium.
+
+  - key: indifference
+    term: Indifference (mixed Nash)
+    group: Solution concepts and game theory
+    match: [indifference condition, indifference]
+    definition: In a mixed-strategy Nash equilibrium, every pure action played with positive probability must yield the same expected payoff against opponents' strategies; otherwise the player would put all weight on the better action.
 
   - key: qre
     term: Logit quantal response equilibrium (QRE)
