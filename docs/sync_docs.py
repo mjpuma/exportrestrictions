@@ -8,10 +8,28 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = {"README.md": "index.md", "LITERATURE.md": "literature.md", "novelty.md": "novelty.md",
-         "INTEGRATION.md": "integration.md", "VALIDATION.md": "validation.md", "proposal.md": "proposal.md"}
+PAGES = {
+    "README.md": "index.md",
+    "RATIONALE.md": "rationale.md",
+    "EQUATIONS.md": "equations.md",
+    "RESULTS.md": "results.md",
+    "LITERATURE.md": "literature.md",
+    "novelty.md": "novelty.md",
+    "INTEGRATION.md": "integration.md",
+    "VALIDATION.md": "validation.md",
+    "proposal.md": "proposal.md",
+    "reproduce.md": "reproduce.md",
+}
 
 for src, dst in PAGES.items():
     shutil.copyfile(ROOT / src, ROOT / "docs" / dst)
+for name in ("LICENSE", "LICENSE-CC-BY-4.0.md"):
+    shutil.copyfile(ROOT / name, ROOT / "docs" / name)
 shutil.copytree(ROOT / "figures", ROOT / "docs" / "figures", dirs_exist_ok=True)
+assets = ROOT / "docs" / "assets"
+assets.mkdir(parents=True, exist_ok=True)
+for name in ("logo.jpg", "logo.png"):
+    src = ROOT / "docs" / "assets" / name
+    if src.exists() and name.endswith(".png"):
+        continue
 print("docs/ refreshed")

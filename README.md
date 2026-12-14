@@ -1,10 +1,12 @@
-# toy_export_game
+# Strategic grain export restrictions (toy_export_game)
 
 A small, standalone model of grain export restrictions as a game between
 governments. It is built to map onto the Agrimate trade model (Kuhla,
 Kubiczek & Otto 2025) and its SHEAF extensions. It is a toy for exploring
 mechanisms and comparing solution concepts on one set of payoffs. It is not
 a forecasting model.
+
+**Website:** https://mjpuma.github.io/exportrestrictions/
 
 ## What it does
 
@@ -112,7 +114,7 @@ pytest
 python -m toy_export_game.experiments.run --all --out results
 python -m toy_export_game.experiments.sensitivity --out results/sensitivity
 python notebooks/build_notebook.py
-python docs/sync_docs.py && mkdocs serve   # optional docs site
+python docs/sync_docs.py && pip install -r requirements-docs.txt && mkdocs serve
 ```
 
 Units follow Agrimate: 1000 t; prices are indices equal to 1 in the calm
@@ -133,8 +135,16 @@ results are deterministic given the config.
 | `toy_export_game/experiments/` | Configs, runner, figures, sensitivity |
 | `notebooks/` | Exploration notebook |
 | `figures/` | Figures from the default experiment configs |
-| `LITERATURE.md`, `INTEGRATION.md`, `VALIDATION.md`, `novelty.md`, `proposal.md` | Documentation |
+| `LITERATURE.md`, `INTEGRATION.md`, `VALIDATION.md`, `novelty.md`, `proposal.md`, `EQUATIONS.md`, `RATIONALE.md`, `RESULTS.md` | Documentation |
+| `docs/` | Website source (MkDocs Material, MathJax) |
+| `.github/workflows/pages.yml` | Rebuilds and publishes the website on push to `main` |
 
-License: MIT for code (to be confirmed when the public repository is
-created). Agrimate is CC-BY 4.0 (Zenodo 14022004); no Agrimate code is
-included.
+## License
+
+Code is released under the [MIT License](LICENSE). Text, figures and site content are released under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0.md).
+
+Agrimate is CC-BY 4.0 (Zenodo 14022004); no Agrimate code is included in this repository.
+
+## Citation
+
+Puma, M. J. (2026). *Strategic grain export restrictions: a toy game built to map onto Agrimate.* https://github.com/mjpuma/exportrestrictions

@@ -1,14 +1,72 @@
-site_name: toy_export_game
-site_description: A toy game of grain export restrictions, built to map onto Agrimate.
-docs_dir: docs
+site_name: Strategic grain export restrictions
+site_description: A toy game of grain export restrictions and trade cascades, built to map onto Agrimate.
+site_author: Michael J. Puma
+site_url: https://mjpuma.github.io/exportrestrictions/
+repo_url: https://github.com/mjpuma/exportrestrictions
+repo_name: mjpuma/exportrestrictions
+edit_uri: edit/main/docs/
+copyright: Text and figures CC BY 4.0; code MIT. See <a href="https://github.com/mjpuma/exportrestrictions#license">license</a>.
+
 theme:
-  name: readthedocs
+  name: material
+  logo: assets/logo.jpg
+  favicon: assets/logo.jpg
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mjpuma/exportrestrictions
+  tags:
+    og:image: assets/logo.jpg
+
 nav:
-  - Home: index.md
+  - Overview: index.md
+  - Economic rationale: rationale.md
+  - Model equations: equations.md
+  - Toy results: results.md
   - Literature: literature.md
-  - Novelty: novelty.md
   - Integration with Agrimate: integration.md
   - Validation design: validation.md
-  - Proposal: proposal.md
+  - Novelty and risks: novelty.md
+  - Reproducing the results: reproduce.md
+  - Development proposal: proposal.md
+
 markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
   - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+validation:
+  links:
+    anchors: warn
