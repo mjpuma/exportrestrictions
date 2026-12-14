@@ -9,8 +9,8 @@ copyright: Text and figures CC BY 4.0; code MIT. See <a href="https://github.com
 
 theme:
   name: material
-  logo: assets/logo.jpg
-  favicon: assets/logo.jpg
+  logo: assets/logo.png
+  favicon: assets/logo.png
   features:
     - navigation.sections
     - navigation.top
@@ -20,13 +20,13 @@ theme:
     - search.highlight
   palette:
     - scheme: default
-      primary: blue grey
+      primary: blue-grey
       accent: amber
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: blue grey
+      primary: blue-grey
       accent: amber
       toggle:
         icon: material/brightness-4
@@ -36,8 +36,11 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/mjpuma/exportrestrictions
-  tags:
-    og:image: assets/logo.jpg
+  metadata:
+    - property: og:image
+      content: https://mjpuma.github.io/exportrestrictions/assets/logo.png
+    - name: twitter:image
+      content: https://mjpuma.github.io/exportrestrictions/assets/logo.png
 
 nav:
   - Overview: index.md
