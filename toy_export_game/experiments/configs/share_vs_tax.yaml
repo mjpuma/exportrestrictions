@@ -1,0 +1,9 @@
+name: share_vs_tax
+experiment: share_vs_tax
+seed: 6
+params:
+  shock: {0: 0.3}
+  w_r: [0.0, 1.0]
+  concepts: [B0, B2, Nash, QRE, Level-1, Contagion]
+  solver_params:
+    QRE: {lam: 100}

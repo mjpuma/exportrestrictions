@@ -1,0 +1,9 @@
+name: cascade_phase
+experiment: cascade_phase
+seed: 5
+params:
+  theta_peer: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60]
+  shock_size: [0.0, 0.05, 0.10, 0.15, 0.20, 0.30, 0.40]
+  theta_shock: 0.10
+  delta_on: 0.5
+  shocked: 0

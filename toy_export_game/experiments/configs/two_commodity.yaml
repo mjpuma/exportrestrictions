@@ -1,0 +1,7 @@
+name: two_commodity
+experiment: two_commodity
+seed: 8
+params:
+  xi: [0.0, 0.3, 0.6]
+  wheat_shock: 0.3
+  concepts: [B0, B2, Nash]

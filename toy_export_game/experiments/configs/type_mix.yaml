@@ -1,0 +1,9 @@
+name: type_mix
+experiment: type_mix
+seed: 1
+params:
+  n: 4
+  base_type: insulating_large
+  strategic_type: revenue_seeking_large
+  shocks: [0.0, 0.15, 0.25, 0.35]
+  shock_one: true

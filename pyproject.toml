@@ -22,4 +22,4 @@ include = ["toy_export_game*"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-toy_export_game = ["configs/*.yaml"]
+toy_export_game = ["configs/*.yaml", "experiments/configs/*.yaml"]

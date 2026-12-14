@@ -1,0 +1,10 @@
+name: dynamics
+experiment: dynamics
+seed: 9
+params:
+  years: 2
+  harvest_step: [14, 16, 14, 6]
+  carryover: 0.15
+  shock: 0.3
+  shocked: 0
+  trigger: {threshold: 0.85, delta_on: 0.5}

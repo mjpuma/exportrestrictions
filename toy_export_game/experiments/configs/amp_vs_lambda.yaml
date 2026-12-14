@@ -1,0 +1,7 @@
+name: amp_vs_lambda
+experiment: amp_vs_lambda
+seed: 4
+params:
+  shock: {0: 0.3}
+  lam_max: 1000
+  n_steps: 60

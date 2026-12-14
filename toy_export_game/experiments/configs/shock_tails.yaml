@@ -1,0 +1,10 @@
+name: shock_tails
+experiment: shock_tails
+seed: 10
+params:
+  dists: [gaussian, student_t]
+  mean: 0.0
+  sd: 0.08
+  df: 3
+  rho: 0.2
+  n_draws: 200

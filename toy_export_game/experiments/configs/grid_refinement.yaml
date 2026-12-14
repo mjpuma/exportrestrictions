@@ -1,0 +1,7 @@
+name: grid_refinement
+experiment: grid_refinement
+seed: 7
+params:
+  shock: {0: 0.3}
+  w_r: [0.0, 1.0]
+  grid_sizes: [3, 5, 7, 11, 21]
