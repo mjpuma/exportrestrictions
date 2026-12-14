@@ -6,5 +6,6 @@ __pycache__/
 results/cache/
 results/
 docs/*.md
+!docs/glossary.md
 docs/figures/
 site/
