@@ -1,5 +1,9 @@
 # Strategic grain export restrictions (toy_export_game)
 
+<p align="center">
+  <img src="docs/assets/logo.png" alt="Strategic grain export restrictions logo" width="160">
+</p>
+
 A small, standalone model of grain export restrictions as a game between
 governments. It is built to map onto the Agrimate trade model (Kuhla,
 Kubiczek & Otto 2025) and its SHEAF extensions. It is a toy for exploring
