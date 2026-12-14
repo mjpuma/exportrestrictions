@@ -44,6 +44,15 @@ revenue-seeking players (w_r = 1, tax instrument) among insulating ones
 (w_r = 0). A market of pure insulators has no strategic part at all. No
 single headline w_r is fixed; the w_r sweep stays as an experiment.
 
+**Sharp threshold in w_r.** In the stylized market the strategic part is
+below 0.003 for w_r ≤ 0.9, 0.02 at 0.95, and 0.15 at w_r = w_p = 1, where
+all four players also restrict in calm markets. A restriction moves
+(p_w − p)X from producers to rent holders. With w_r < w_p, that transfer
+costs (w_p − w_r) of itself, at first order, against the terms-of-trade
+gain. So "is revenue valued like producer income?" (export-tax revenue to
+the treasury versus quota rents to licence holders) is a first-order
+typology question.
+
 **Why it matters.** The "strategic interaction" component of any
 decomposition is identified only by the presence of types with a
 world-price (rent or revenue) motive. Agrimate restrictions raise no
