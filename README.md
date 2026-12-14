@@ -100,6 +100,7 @@ pytest
 python -m toy_export_game.experiments.run --all --out results
 python -m toy_export_game.experiments.sensitivity --out results/sensitivity
 python notebooks/build_notebook.py
+python docs/sync_docs.py && mkdocs serve   # optional docs site
 ```
 
 Units follow Agrimate: 1000 t; prices are indices equal to 1 in the calm
@@ -119,6 +120,7 @@ results are deterministic given the config.
 | `toy_export_game/data/`, `validation/` | Loaders and out-of-sample scoring |
 | `toy_export_game/experiments/` | Configs, runner, figures, sensitivity |
 | `notebooks/` | Exploration notebook |
+| `figures/` | Figures from the default experiment configs |
 | `LITERATURE.md`, `INTEGRATION.md`, `VALIDATION.md`, `novelty.md`, `proposal.md` | Documentation |
 
 License: MIT for code (to be confirmed when the public repository is
