@@ -22,7 +22,11 @@ PAGES = {
 }
 
 for src, dst in PAGES.items():
-    shutil.copyfile(ROOT / src, ROOT / "docs" / dst)
+    text = (ROOT / src).read_text(encoding="utf-8")
+    if src == "README.md":
+        # GitHub README uses docs/assets/; MkDocs pages live under docs/.
+        text = text.replace('src="docs/assets/', 'src="assets/')
+    (ROOT / "docs" / dst).write_text(text, encoding="utf-8")
 for name in ("LICENSE", "LICENSE-CC-BY-4.0.md"):
     shutil.copyfile(ROOT / name, ROOT / "docs" / name)
 shutil.copytree(ROOT / "figures", ROOT / "docs" / "figures", dirs_exist_ok=True)
