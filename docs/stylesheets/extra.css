@@ -34,10 +34,23 @@ img.cs-explainer {
   margin: 0.5rem auto 0.25rem;
 }
 
-/* Header and drawer logos (Material default is 2.4rem). */
+/* Taller header bar; logo ~3.35rem with a thin band of primary color above/below. */
+:root {
+  --md-header-height: 4.25rem;
+}
+.md-header,
+.md-header__inner {
+  min-height: var(--md-header-height);
+}
+.md-header__inner {
+  align-items: center;
+}
+.md-tabs {
+  top: var(--md-header-height);
+}
 .md-header__button.md-logo {
-  margin: 0.65rem 0.3rem;
-  padding: 0.15rem 0;
+  margin: 0.35rem 0.3rem;
+  padding: 0;
   align-self: center;
   background: transparent;
   box-shadow: none;
@@ -45,9 +58,9 @@ img.cs-explainer {
 .md-header__button.md-logo img,
 .md-nav__button.md-logo img {
   display: block;
-  height: 2.35rem;
+  height: 3.35rem;
   width: auto;
-  max-height: 2.35rem;
+  max-height: 3.35rem;
 }
 
 /* Glossary terms and definition bubbles (hooks/glossary.py, glossary.js) */
