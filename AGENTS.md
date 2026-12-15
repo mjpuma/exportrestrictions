@@ -34,7 +34,7 @@ mkdocs build --strict
 | `toy_export_game/solvers/` | One file per family of decision rules |
 | `toy_export_game/dynamics.py` | The only run with calendar time (24 steps a year, stocks, harvests) |
 | `toy_export_game/experiments/` | Runner and one YAML config per experiment |
-| `EQUATIONS.md`, `approach-*.md`, `RESULTS.md` | Source text of the website |
+| `EQUATIONS.md`, `approach-*.md`, `RESULTS.md`, `TYPOLOGY.md` | Source text of the website |
 
 ## Rules
 

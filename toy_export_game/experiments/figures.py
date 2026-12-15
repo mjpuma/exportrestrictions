@@ -128,3 +128,72 @@ def _plot_shock_tails(res, d):
     ax.set_ylabel("exceedance probability")
     ax.legend(fontsize=8)
     _save(fig, d, "price_exceedance")
+
+
+def _plot_crisis_origin(res, d):
+    """Focal player's restriction vs shock: Nash (payoff) vs Contagion (thresholds)."""
+    types = sorted({r["type"] for r in res})
+    origins = ("home", "abroad", "everywhere")
+    concepts = (("Nash", "-"), ("Contagion", "--"))
+    fig, axes = plt.subplots(len(types), len(origins), figsize=(10, 2.8 * len(types)),
+                             sharex=True, sharey=True, squeeze=False)
+    for i, typ in enumerate(types):
+        for j, origin in enumerate(origins):
+            ax = axes[i][j]
+            for concept, ls in concepts:
+                rows = [r for r in res if r["type"] == typ and r["origin"] == origin and r["concept"] == concept]
+                rows = sorted(rows, key=lambda r: r["shock"])
+                if not rows:
+                    continue
+                ax.plot([r["shock"] for r in rows], [r["player_delta"] for r in rows], ls, marker="o",
+                        ms=4, label=concept)
+            if i == 0:
+                ax.set_title(origin)
+            if j == 0:
+                ax.set_ylabel(f"{typ.replace('_', ' ')}\nplayer Δ")
+            if i == len(types) - 1:
+                ax.set_xlabel("shock size")
+            ax.set_ylim(-0.05, 1.05)
+            ax.axhline(0, color="0.7", lw=0.6)
+            if i == 0 and j == len(origins) - 1:
+                ax.legend(fontsize=8, loc="upper left")
+    _save(fig, d, "crisis_origin_player_delta")
+
+
+def _plot_rivalry(res, d):
+    """Nash mean restriction and world price vs rivalry weight w_m."""
+    types = sorted({r["type"] for r in res})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), squeeze=False)
+    ax_d, ax_p = axes[0]
+    for typ in types:
+        rows = [r for r in res if r["type"] == typ and r["origin"] == "one"]
+        rows = sorted(rows, key=lambda r: r["w_m"])
+        if not rows:
+            continue
+        label = typ.replace("_", " ")
+        ax_d.plot([r["w_m"] for r in rows], [r["mean_delta"] for r in rows], "o-", label=label)
+        ax_p.plot([r["w_m"] for r in rows], [r["pw_nash"] for r in rows], "o-", label=label)
+        ax_p.plot([r["w_m"] for r in rows], [r["pw_b0"] for r in rows], ":", color="0.5", lw=0.8)
+    ax_d.set_xlabel("rivalry weight $w_m$")
+    ax_d.set_ylabel("mean Nash restriction Δ")
+    ax_d.set_title("One exporter shocked")
+    ax_d.legend(fontsize=8)
+    ax_p.set_xlabel("rivalry weight $w_m$")
+    ax_p.set_ylabel("world price index")
+    ax_p.set_title("Nash price (dotted: B0)")
+    ax_p.legend(fontsize=8)
+    _save(fig, d, "rivalry_vs_wm")
+
+
+def _plot_threshold_spread(res, d):
+    """Mean cascade size vs common shock under shared vs dispersed thresholds."""
+    fig, ax = plt.subplots(figsize=(6, 4))
+    for sd in sorted({r["sd"] for r in res}):
+        rows = sorted([r for r in res if r["sd"] == sd], key=lambda r: r["shock"])
+        ax.plot([r["shock"] for r in rows], [r["mean_restricting"] for r in rows], "o-",
+                label=f"sd = {sd:g}")
+    ax.set_xlabel("common harvest shock")
+    ax.set_ylabel("mean number restricting (of 8)")
+    ax.set_title("Contagion with shared vs dispersed thresholds")
+    ax.legend()
+    _save(fig, d, "threshold_spread_cascade")
