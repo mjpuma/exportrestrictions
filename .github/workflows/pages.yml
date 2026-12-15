@@ -35,6 +35,8 @@ jobs:
 
       - name: Refresh docs and build site
         run: |
+          pip install matplotlib
+          python docs/generate_approach_plots.py
           python docs/sync_docs.py
           mkdocs build --strict
 

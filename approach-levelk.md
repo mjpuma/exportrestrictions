@@ -19,6 +19,11 @@ Let \(a_i^{(m)}\) be the action (restriction share or grid index) of player \(i\
 a_i^{(m)} \in \arg\max_{a_i} W_i(a_i, a_{-i}^{(m-1)}).
 \]
 
+<p align="center">
+  <img src="docs/assets/intuition-levelk.png" class="cs-intuition" alt="Intuition: illustrative restriction share at levels L0 through L4." width="440">
+</p>
+<p align="center"><em>Intuition — level-\(k\) chain: each level best-responds to the profile one step below (numeric path is illustrative; the toy computes \(a^{(k)}\) from payoffs and the level-0 anchor).</em></p>
+
 The reported **level-\(k\)** outcome is \(a^{(k)} = (a_1^{(k)}, \ldots, a_n^{(k)})\) with common depth \(k\) across players (Nagel 1995; Stahl and Wilson 1995).
 
 **Insulator-only types:** when welfare reduces to a dominant domestic price target, level-\(k\) with large \(k\) coincides with [Nash](approach-nash.md) and price-taking insulation (B2)—a useful diagnostic that the strategic **part** of amplification is zero regardless of depth.

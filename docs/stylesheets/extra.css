@@ -38,6 +38,18 @@ img.cs-explainer {
   margin: 0.5rem auto 0.25rem;
 }
 
+/* Equation intuition plots on approach pages */
+.md-typeset img.cs-intuition,
+img.cs-intuition {
+  display: block;
+  max-width: 36rem;
+  width: 100%;
+  height: auto;
+  margin: 0.35rem auto 0.2rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+}
+
 /* Taller header bar; logo ~3.35rem with a thin band of primary color above/below. */
 :root {
   --md-header-height: 4.25rem;

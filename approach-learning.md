@@ -16,6 +16,11 @@ Let \(\Delta_i^{(r)}\) be player \(i\)'s restriction share after round \(r\). Si
 \Delta_i^{(r+1)} = \iota\, \Delta_i^{(r)} + (1-\iota)\, \mathrm{BR}_i\big(\Delta_{-i}^{(r)}\big),
 \]
 
+<p align="center">
+  <img src="docs/assets/intuition-learning.png" class="cs-intuition" alt="Intuition: restriction share moving toward best response over rounds with inertia." width="460">
+</p>
+<p align="center"><em>Intuition — one player’s share crawls toward \(\mathrm{BR}\) when updates are damped by inertia \(\iota\) (illustrative \(\iota=0.5\)).</em></p>
+
 where \(\mathrm{BR}_i\) is the continuous best response on the grid given others' shares and cleared \(p_w\). The solver flags convergence or **cycles**.
 
 ## Fictitious play

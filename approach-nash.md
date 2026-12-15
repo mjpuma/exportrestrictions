@@ -26,6 +26,11 @@ Equivalently, each \(s_i\) is a **best response** to \(s_{-i}\):
 s_i \in \arg\max_{s_i'} u_i(s_i', s_{-i}).
 \]
 
+<p align="center">
+  <img src="docs/assets/intuition-nash-pure.png" class="cs-intuition" alt="Intuition: 2×2 payoffs with mutual best-response cell shaded." width="420">
+</p>
+<p align="center"><em>Intuition — pure Nash: at the shaded cell, neither player gains by moving to another row or column alone.</em></p>
+
 **Worked 2×2 example (Restrict / Open).** Rows are player 1, columns player 2; cell \((a_1,a_2)\) lists \((u_1,u_2)\). If player 2 plays O, player 1 compares \(u_1(R,O)\) versus \(u_1(O,O)\) and best-responds with the larger payoff (ties allow either). Nash requires **mutual** best responses at the same cell. In the full model, actions are continuous shares on a grid; pure Nash is a vector \(\Delta^\ast\) that clears \(p_w\) with no profitable unilateral move.
 
 <p align="center">
@@ -51,6 +56,11 @@ In a **mixed-strategy Nash equilibrium**, every pure action in the **support** o
 \]
 
 Interior mixed Nash requires \(\mathbb{E}[u_1 \mid R] = \mathbb{E}[u_1 \mid O]\) (one equation in \(q\)); player 2 must be indifferent when 1 mixes with \(p\), giving a second equation in \(p\).
+
+<p align="center">
+  <img src="docs/assets/intuition-nash-mixed.png" class="cs-intuition" alt="Intuition: expected payoffs to Restrict vs Open cross at indifference q star." width="460">
+</p>
+<p align="center"><em>Intuition — mixed Nash: interior mixing needs both pure actions equally good, so the expected-payoff lines cross at \(q^\ast\).</em></p>
 
 <p align="center">
   <img src="docs/assets/panel-nash-mixed.png" class="cs-explainer" alt="Panel 2. Mixed-strategy Nash — randomize over restrict vs. open shares." width="320">

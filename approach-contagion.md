@@ -16,6 +16,11 @@ Let \(s_i\) be exporter \(i\)'s harvest shock and \(\delta_i^{(r)}\) its restric
 \mathrm{peer}^{(r)}_i = \frac{\sum_{j \neq i} w_j \mathbf{1}\{\delta_j^{(r)} > \delta_{\min}\}}{\sum_{j \neq i} w_j}.
 \]
 
+<p align="center">
+  <img src="docs/assets/intuition-contagion.png" class="cs-intuition" alt="Intuition: count of restricting exporters stepping up as contagion rounds proceed." width="460">
+</p>
+<p align="center"><em>Intuition — monotone cascade: once peer share crosses \(\theta_{\mathrm{peer}}\) (or own shock fires), more exporters lock on at \(\Delta^{\mathrm{on}}\) (equal-weight sketch).</em></p>
+
 Agent \(i\) **turns on** restriction at intensity \(\Delta^{\mathrm{on}}\) when any trigger holds:
 
 - own shock: \(s_i \geq \theta_s\);
