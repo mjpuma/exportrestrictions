@@ -139,6 +139,24 @@ def test_contagion_still_runs_with_two_commodities():
     assert len(Contagion().solve(g).delta) == 8
 
 
+def test_exporter_that_cannot_restrict_starts_no_cascade():
+    m = stylized_market(retype={"lean_neighbor": "committed_open"})
+    g = Game(m, [0, 0, 0.3, 0])
+    b0 = g.world_price(np.zeros((1, 4)))[0]
+    for s in (Contagion(theta_peer=0.24), Blended(omega=0.0, contagion=Contagion(theta_peer=0.24))):
+        sol = s.solve(g)
+        assert np.allclose(sol.delta, 0.0, atol=1e-6)
+        assert sol.pw == pytest.approx(b0)
+
+
+def test_exporter_that_cannot_restrict_is_not_counted_in_a_real_cascade():
+    m = stylized_market(retype={"open_large": "committed_open"})
+    sol = Contagion().solve(Game(m, [0.3, 0.3, 0, 0]))
+    assert sol.delta[1] == 0.0 and sol.delta[0] == 0.5
+    # without open_large the shocked strategic_large still tips the others
+    assert (sol.delta[2:] == 0.5).all()
+
+
 def test_spread_is_seeded_centred_and_keeps_never():
     m = typed_symmetric_market(["insulating_large"] * 8)
     get = lambda mm, f: np.array([getattr(e.contagion, f) for e in mm.exporters])

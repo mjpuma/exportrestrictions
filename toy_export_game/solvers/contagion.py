@@ -13,7 +13,8 @@ holds:
 
 The thresholds and Δ^on can differ by behavior type
 (:class:`~toy_export_game.types.ContagionParams`); the solver's values apply
-where a type sets none.
+where a type sets none. An exporter that cannot restrict (instrument "none")
+never turns on and is never counted as restricting by its peers.
 
 Once on, a restriction stays on (rounds model escalation within one crisis
 period), so the iteration is monotone and terminates.
@@ -51,10 +52,11 @@ class Contagion:
 
     def triggers(self, game: Game, delta: np.ndarray) -> np.ndarray:
         n = game.n_agents
+        can_act = np.asarray(getattr(game.market, "can_act", np.ones(n)), float) > 0
         on = game.shock >= self.agent_params(game, "theta_shock")
         theta_peer = self.agent_params(game, "theta_peer")
         w = game.export_weights
-        restricting = delta > self.delta_min
+        restricting = (delta > self.delta_min) & can_act
         for i in range(n):
             others = np.arange(n) != i
             share = (w[others] * restricting[others]).sum() / max(w[others].sum(), 1e-300)
@@ -63,7 +65,7 @@ class Contagion:
         if self.theta_price is not None:
             p = game.outcome(delta[None, :]).p_dom[0]
             on |= p >= self.theta_price
-        return on
+        return on & can_act
 
     def solve(self, game: Game, rng=None) -> Solution:
         d = np.zeros(game.n_agents)
