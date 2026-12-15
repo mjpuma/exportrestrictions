@@ -108,7 +108,7 @@ The **Python toy explores all of them**: `python -m toy_export_game.experiments.
   - whether the player acts at all.
 
   Importers can be typed too, and are passive by default. The presets are
-  **provisional** until the wheat policy typology is agreed.
+  **provisional** until fitted to restriction data; see [behavior types](TYPOLOGY.md).
 - **Solution concepts.** The [modeling portfolio](#modeling-portfolio) lists Nash (benchmark) and four alternatives (QRE, level-k, learning, contagion) with dedicated pages; `toy_export_game/solvers/` implements all of them plus baselines B0–B2 and blended rules on one payoff tensor.
 - **Outputs.** World price, amplification against B0, its split into an
   insulation part (B2) and a strategic part (concept − B2), cascade size,
@@ -156,11 +156,11 @@ The **Python toy explores all of them**: `python -m toy_export_game.experiments.
 
 Further figures are in `figures/`: amplification vs N and vs λ, the cascade
 phase diagram, dynamic price paths, price exceedance under Gaussian and
-Student-t shocks, and Morris μ*. Morris screening shows that the largest
-player's w_r drives Nash amplification and the strategic part, λ drives
-QRE, and the assumed ban depth drives contagion. Amplification ratios are
-ill-conditioned for small shocks, where the no-policy price rise in the
-denominator is near zero.
+Student-t shocks, Morris μ*, and the crisis-origin, rivalry and threshold-spread
+experiments. Morris screening shows that the largest player's w_r drives Nash
+amplification and the strategic part, λ drives QRE, and the assumed ban depth
+drives contagion. Amplification ratios are ill-conditioned for small shocks,
+where the no-policy price rise in the denominator is near zero.
 
 ## What the model does NOT claim
 

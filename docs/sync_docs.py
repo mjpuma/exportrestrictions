@@ -24,6 +24,7 @@ PAGES = {
     "approach-levelk.md": "approach-levelk.md",
     "approach-learning.md": "approach-learning.md",
     "approach-contagion.md": "approach-contagion.md",
+    "TYPOLOGY.md": "typology.md",
 }
 
 DOCS_LINK_FIXUPS = (
@@ -31,6 +32,7 @@ DOCS_LINK_FIXUPS = (
     ("](README.md", "](index.md"),
     ("](EQUATIONS.md", "](equations.md"),
     ("](RESULTS.md", "](results.md"),
+    ("](TYPOLOGY.md", "](typology.md"),
     ("](LITERATURE.md", "](literature.md"),
 )
 

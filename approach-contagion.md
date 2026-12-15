@@ -10,26 +10,28 @@
 
 ## Threshold update (monotone escalation)
 
-Let \(s_i\) be exporter \(i\)'s harvest shock and \(\delta_i^{(r)}\) its restriction share after round \(r\). Export weights \(w_j\) define the **peer share** of others restricting:
+Let \(s_i\) be exporter \(i\)'s harvest shock and \(\delta_i^{(r)}\) its restriction share after round \(r\). Export weights \(w_j\) define the **peer share** of others restricting, using the profile from the **previous** round:
 
 \[
-\mathrm{peer}^{(r)}_i = \frac{\sum_{j \neq i} w_j \mathbf{1}\{\delta_j^{(r)} > \delta_{\min}\}}{\sum_{j \neq i} w_j}.
+\mathrm{peer}^{(r)}_i = \frac{\sum_{j \neq i} w_j \mathbf{1}\{\delta_j^{(r-1)} > \delta_{\min}\}}{\sum_{j \neq i} w_j}.
 \]
+
+Only exporters that **can act** enter the restricting set in the numerator. An exporter with instrument `none` (`market.can_act = 0`) never turns on, is never counted as restricting by its peers, and cannot tip a cascade. Its export weight still appears in the denominator. (The two-commodity market does not yet expose `can_act`; Contagion there treats every agent as able to act.)
 
 <p align="center">
   <img src="docs/assets/intuition-contagion.png" class="cs-intuition" alt="Intuition: count of restricting exporters stepping up as contagion rounds proceed." width="460">
 </p>
 <p align="center"><em>Intuition — monotone cascade: once peer share crosses \(\theta_{\mathrm{peer}}\) (or own shock fires), more exporters lock on at \(\Delta^{\mathrm{on}}\) (equal-weight sketch).</em></p>
 
-Agent \(i\) **turns on** restriction at intensity \(\Delta^{\mathrm{on}}\) when any trigger holds:
+Agent \(i\) **turns on** restriction at intensity \(\Delta^{\mathrm{on}}\) when it can act and any trigger holds:
 
 - own shock: \(s_i \geq \theta_s\);
 - peer spillover: \(\mathrm{peer}^{(r)}_i \geq \theta_{\mathrm{peer}}\);
-- optional domestic price: \(p_i^{(r)} \geq \theta_p\).
+- optional domestic price from the previous round: \(p_i^{(r-1)} \geq \theta_p\).
 
-**Thresholds by type.** \(\theta_s\), \(\theta_{\mathrm{peer}}\) and \(\Delta^{\mathrm{on}}\) can be set per behavior type (`contagion:` in `configs/types.yaml`); the solver's values apply otherwise. `spread_thresholds` draws slightly different thresholds for each exporter around its type's value, so that exporters of one type do not switch on together only because they share a number. Run it many times and report the distribution (`threshold_spread.yaml`).
+**Thresholds by type.** \(\theta_s\), \(\theta_{\mathrm{peer}}\) and \(\Delta^{\mathrm{on}}\) can be set per behavior type (`contagion:` in `configs/types.yaml`); the solver's values apply otherwise. Contagion does **not** read crisis welfare weights: a crisis regime changes Nash and related payoff-based concepts, while Contagion changes only if the type's thresholds change. `spread_thresholds` draws slightly different thresholds for each exporter around its type's value, so that exporters of one type do not switch on together only because they share a number. Run it many times and report the distribution (`threshold_spread.yaml`; see [toy results](RESULTS.md)).
 
-Once on, restriction does not turn off within the episode (\(\delta_i^{(r+1)} = \max(\delta_i^{(r)}, \Delta^{\mathrm{on}}\) when triggered). Iteration is **monotone** and terminates at a cascade size reported as a metric, not a welfare optimum.
+Once on, restriction does not turn off within the episode (\(\delta_i^{(r)} = \max(\delta_i^{(r-1)}, \Delta^{\mathrm{on}})\) when triggered). Iteration is **monotone** and terminates at a cascade size reported as a metric, not a welfare optimum.
 
 ## Blended reactive–strategic rule
 

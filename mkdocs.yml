@@ -54,6 +54,7 @@ nav:
   - Economic rationale: rationale.md
   - Model equations: equations.md
   - Toy results: results.md
+  - Behavior types: typology.md
   - Literature: literature.md
   - Integration with Agrimate: integration.md
   - Validation design: validation.md
