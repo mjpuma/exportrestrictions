@@ -16,9 +16,11 @@ from dataclasses import dataclass, field, replace
 class Weights:
     """Government objective weights (the political economy of the model).
 
-    W_i = w_c dCS_i + w_p dPS_i + w_r R_i - w_v A_i (p_i - p_target)_+^2
+    W_i = w_c dCS_i + w_p dPS_i + w_r R_i - w_v A_i (p_i - p_target)_+^2 - w_m L_i
 
-    ``w_r`` weights the quota rent (p_w - p_i) X_i created by a quantity
+    ``w_m`` weights the customer loss L_i = p_w (F_i - X_i) O_{-i}: the value
+    of the sales withheld, times the share O_{-i} of rivals' free exports that
+    is still shipped. It is 0 by default. ``w_r`` weights the quota rent (p_w - p_i) X_i created by a quantity
     restriction. It is 0 by default because an Agrimate restriction raises
     no revenue and the rent accrues to whoever holds the export licenses.
     With ``w_r > 0`` a large exporter has a terms-of-trade motive to restrict
@@ -30,6 +32,35 @@ class Weights:
     w_r: float = 0.0
     w_v: float = 1.0
     p_target: float = 1.10
+    w_m: float = 0.0
+
+
+@dataclass(frozen=True)
+class Crisis:
+    """Objective of a government whose own supply shortfall reaches ``shock``.
+
+    From that point ``w_v`` and ``p_target`` replace the normal weights
+    (None keeps the normal value). Only the government's own shortfall
+    triggers the switch, so the same world price can meet a different response
+    depending on where the crisis started.
+    """
+
+    shock: float
+    w_v: float | None = None
+    p_target: float | None = None
+
+    def __post_init__(self):
+        if not 0.0 < self.shock < 1.0:
+            raise ValueError("crisis shock must lie in (0, 1)")
+
+
+@dataclass(frozen=True)
+class ContagionParams:
+    """Per-type contagion rule; None keeps the solver's value."""
+
+    theta_shock: float | None = None
+    theta_peer: float | None = None
+    delta_on: float | None = None
 
 
 INSTRUMENTS = ("share", "tax", "none")
@@ -56,6 +87,8 @@ class BehaviorType:
     active: bool = True
     description: str = ""
     source: str = ""
+    crisis: Crisis | None = None
+    contagion: ContagionParams | None = None
 
     def __post_init__(self):
         if self.role not in ("exporter", "importer"):
@@ -80,6 +113,8 @@ class Exporter:
     weights: Weights = field(default_factory=Weights)
     instrument: str | None = None
     type_name: str | None = None
+    crisis: Crisis | None = None
+    contagion: ContagionParams | None = None
 
     @property
     def demand_scale(self) -> float:

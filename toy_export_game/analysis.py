@@ -33,20 +33,22 @@ import numpy as np
 from scipy.optimize import brentq
 
 from .markets import Market
+from .payoffs import price_weights
 
 
 def target_price(market: Market, i: int, shock) -> float:
     """p_i^* for w_c = w_p = 1, w_r = 0 (see module docstring)."""
     e = market.exporters[i]
     w = e.weights
-    if not (w.w_c == w.w_p == 1.0 and w.w_r == 0.0):
-        raise ValueError("closed form needs w_c = w_p = 1 and w_r = 0")
+    if not (w.w_c == w.w_p == 1.0 and w.w_r == 0.0 and w.w_m == 0.0):
+        raise ValueError("closed form needs w_c = w_p = 1 and w_r = w_m = 0")
     Q = market.production(shock)[i]
+    w_v, p_target = (x[i] for x in price_weights(market, 1.0 - market.production(shock) / market.Qbar))
     A, eps = market.A[i], market.eps[i]
-    f = lambda p: (Q - A * p ** (-eps)) - 2 * w.w_v * A * max(0.0, p - w.p_target)
+    f = lambda p: (Q - A * p ** (-eps)) - 2 * w_v * A * max(0.0, p - p_target)
     # Below the target W rises with p while the country exports, so the optimum
     # lies at or above max(p_aut, p_target); W is concave there when 2 w_v > ε p^(-ε-1).
-    lo = max((Q / A) ** (-1 / eps), w.p_target)
+    lo = max((Q / A) ** (-1 / eps), p_target)
     if f(lo) <= 0:
         return lo
     hi = lo * 2 + 10

@@ -18,7 +18,19 @@ a target, scaled by domestic demand so that w_v is dimensionless:
 .. math::
 
     W_i = w_c \Delta CS_i + w_p \Delta PS_i + w_r R_i
-          - w_v A_i (p_i - \bar p_i)_+^2 .
+          - w_v A_i (p_i - \bar p_i)_+^2 - w_m L_i .
+
+The last term is the cost of losing customers to rivals that stay open,
+
+.. math::
+
+    L_i = p_w (F_i - X_i)\, O_{-i}, \qquad
+    O_{-i} = \frac{\sum_{j \ne i} X_j}{\sum_{j \ne i} F_j},
+
+the value of the withheld sales times the share of rivals' free exports still
+shipped. It is zero by default (w_m = 0). A type may also carry a crisis
+regime (:class:`~toy_export_game.types.Crisis`) whose w_v and target price
+apply once the government's own supply shortfall reaches a threshold.
 
 The penalty form follows the deleted SHEAF export-restriction game
 (sheaf-model commit 1c78376) and the political-economy motive for
@@ -58,22 +70,56 @@ class Welfare:
     dps: np.ndarray
     rent: np.ndarray
     penalty: np.ndarray
+    rivalry: np.ndarray
     W: np.ndarray
 
 
-def exporter_welfare(market: Market, out: Outcome) -> Welfare:
+def price_weights(market: Market, shock) -> tuple[np.ndarray, np.ndarray]:
+    """(w_v, p_target) per exporter at supply shortfalls ``shock`` (..., N), crisis regimes applied."""
+    s = np.asarray(shock, float)
+    w_v = np.broadcast_to([e.weights.w_v for e in market.exporters], s.shape).astype(float)
+    p_t = np.broadcast_to([e.weights.p_target for e in market.exporters], s.shape).astype(float)
+    for i, e in enumerate(market.exporters):
+        if e.crisis is None:
+            continue
+        on = s[..., i] >= e.crisis.shock - 1e-9
+        if e.crisis.w_v is not None:
+            w_v[..., i] = np.where(on, e.crisis.w_v, w_v[..., i])
+        if e.crisis.p_target is not None:
+            p_t[..., i] = np.where(on, e.crisis.p_target, p_t[..., i])
+    return w_v, p_t
+
+
+def rival_openness(out: Outcome) -> np.ndarray:
+    """O_{-i}: share of the other exporters' free exports that is shipped (0 if they have none)."""
+    F = out.F.sum(-1, keepdims=True) - out.F
+    X = out.X.sum(-1, keepdims=True) - out.X
+    return np.clip(np.where(F > 1e-9, X / np.where(F > 1e-9, F, 1.0), 0.0), 0.0, 1.0)
+
+
+def exporter_welfare(market: Market, out: Outcome, assume_rivals_open: bool = False) -> Welfare:
+    """Welfare of every exporter.
+
+    ``assume_rivals_open`` sets O_{-i} = 1 where rivals have anything to ship.
+    It is used for price-taking insulation (B2), in which no government
+    reasons about the others.
+    """
     w = market.exporters
     w_c = np.array([e.weights.w_c for e in w])
     w_p = np.array([e.weights.w_p for e in w])
     w_r = np.array([e.weights.w_r for e in w])
-    w_v = np.array([e.weights.w_v for e in w])
-    p_t = np.array([e.weights.p_target for e in w])
+    w_m = np.array([e.weights.w_m for e in w])
+    w_v, p_t = price_weights(market, 1.0 - out.Q / market.Qbar)
     dcs = delta_cs(market.A, market.eps, out.p_dom)
     dps = out.Q * out.p_dom - market.Qbar
     rent = (out.pw[..., None] - out.p_dom) * out.X
     pen = market.A * np.maximum(0.0, out.p_dom - p_t) ** 2
-    W = w_c * dcs + w_p * dps + w_r * rent - w_v * pen
-    return Welfare(dcs, dps, rent, w_v * pen, W)
+    openness = rival_openness(out)
+    if assume_rivals_open:
+        openness = (out.F.sum(-1, keepdims=True) - out.F > 1e-9).astype(float)
+    loss = w_m * out.pw[..., None] * np.maximum(0.0, out.F - out.X) * openness
+    W = w_c * dcs + w_p * dps + w_r * rent - w_v * pen - loss
+    return Welfare(dcs, dps, rent, w_v * pen, loss, W)
 
 
 def importer_welfare(market: Market, out: Outcome) -> np.ndarray:
@@ -104,12 +150,17 @@ class Game:
         """Reference export shares, used to weight cascade size and contagion."""
         return self.market.Xbar / self.market.Xbar.sum()
 
+    @property
+    def agent_exporters(self) -> tuple:
+        """The :class:`Exporter` behind each agent, in agent order."""
+        return tuple(self.market.exporters)
+
     def outcome(self, delta) -> Outcome:
         return self.market.clear(delta, self.shock)
 
-    def agent_welfare(self, out) -> np.ndarray:
+    def agent_welfare(self, out, assume_rivals_open: bool = False) -> np.ndarray:
         """Payoff of every agent at an outcome; subclasses with other markets override."""
-        return exporter_welfare(self.market, out).W
+        return exporter_welfare(self.market, out, assume_rivals_open).W
 
     def importer_welfare(self, out) -> np.ndarray:
         """Total importer welfare change per profile."""
@@ -120,8 +171,9 @@ class Game:
         return self.agent_welfare(self.outcome(delta))
 
     def payoff_price_taking(self, delta, pw) -> np.ndarray:
-        """Payoffs when every government takes the world price as given."""
-        return self.agent_welfare(self.market.outcome_at(pw, delta, self.shock))
+        """Payoffs when every government takes the world price as given and rivals as open."""
+        out = self.market.outcome_at(pw, delta, self.shock)
+        return self.agent_welfare(out, assume_rivals_open=True)
 
     def world_price(self, delta) -> np.ndarray:
         return self.market.clear_price(delta, self.shock)

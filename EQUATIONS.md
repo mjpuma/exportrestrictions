@@ -45,10 +45,22 @@ Rev_i = t_i p_i X_i = (p_w - p_i) X_i,
 \]
 
 \[
-W_i(t) = w_C \Delta CS_i + w_P \Delta PS_i + w_R Rev_i - w_V \Phi(p_i),
+W_i(t) = w_C \Delta CS_i + w_P \Delta PS_i + w_R Rev_i - w_V \Phi(p_i) - w_M L_i,
 \]
 
-with \(\Phi\) a penalty on the domestic price above a target. Importer welfare \(W_R = \Delta CS_R + \Delta PS_R\) is reported, not optimized.
+with \(\Phi\) a penalty on the domestic price above a target.
+
+**Rivalry cost.** \(L_i\) is the value of the sales withheld, weighted by how open rivals still are:
+
+\[
+L_i = p_w (F_i - X_i)\, O_{-i}, \qquad O_{-i} = \frac{\sum_{j \neq i} X_j}{\sum_{j \neq i} F_j},
+\]
+
+with \(F_i\) the exports \(i\) would make without a restriction. It is zero by default (\(w_M = 0\)). It makes it costly to restrict alone, and the cost fades as rivals restrict too, so it discourages moving first but not following. Price-taking insulation (B2) sets \(O_{-i} = 1\), because in B2 no government reasons about the others.
+
+**Crisis regime.** A type can carry a second pair \((w_V, \bar p)\) that replaces the normal one once the government's own supply shortfall \(s_i\) reaches a threshold. The switch depends on \(s_i\) only, so a shortfall at home and the same world price caused abroad can meet different responses.
+
+Importer welfare \(W_R = \Delta CS_R + \Delta PS_R\) is reported, not optimized.
 
 ## Outputs and amplification
 

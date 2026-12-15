@@ -100,7 +100,10 @@ The **Python toy explores all of them**: `python -m toy_export_game.experiments.
 - **Players and types.** Players are defined by **behavior types**
   (`configs/types.yaml`). A type sets:
   - the objective weights on consumer surplus, producer surplus, rent or
-    revenue (`w_r`) and a penalty on the domestic price above a target;
+    revenue (`w_r`), a penalty on the domestic price above a target, and
+    optionally the cost of losing customers to open rivals (`w_m`);
+  - optionally a crisis regime, switched on by the player's own shortfall,
+    and its own contagion thresholds;
   - the instrument (share, tax or none);
   - whether the player acts at all.
 

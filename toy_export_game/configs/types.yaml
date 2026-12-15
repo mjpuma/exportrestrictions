@@ -4,8 +4,12 @@
 # placeholders until the wheat policy typology drafted in the Project store
 # (docs/wheat-policy-typology.md) is agreed; replace or extend them there and
 # keep the field names. Weights enter
-#   W = w_c dCS + w_p dPS + w_r R - w_v A (p - p_target)_+^2
-# where R is the quota rent or export-tax revenue (the world-price motive).
+#   W = w_c dCS + w_p dPS + w_r R - w_v A (p - p_target)_+^2 - w_m L
+# where R is the quota rent or export-tax revenue (the world-price motive) and
+# L the sales withheld while rivals stay open (default w_m = 0).
+# Optional blocks: crisis {shock, w_v, p_target} replaces those weights once the
+# player's own supply shortfall reaches shock; contagion {theta_shock,
+# theta_peer, delta_on} overrides the contagion solver for this type.
 # Instruments: share (Agrimate quantity share), tax (export tax), none.
 # Importer types are passive unless active: true (reserved; not yet solvable).
 
@@ -35,11 +39,18 @@ exporters:
     weights: {w_c: 1.0, w_p: 1.0, w_r: 1.0, w_v: 2.0, p_target: 1.10}
     instrument: tax
     source: Johnson (1953); Gouel (2016) terms-of-trade objective
+  open_crisis_large:
+    description: Large exporter that stays open in normal times but protects domestic prices in a severe domestic shortfall.
+    weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 0.2, p_target: 1.30, w_m: 0.10}
+    crisis: {shock: 0.25, w_v: 5.0, p_target: 1.05}
+    contagion: {theta_shock: 0.25, theta_peer: 0.75}
+    instrument: share
+    source: placeholder values; motivated by the US export controls of 1973-75 (USITC publication 1461)
   committed_open:
-    description: Exporter bound not to restrict (rules or reputation); never acts.
+    description: Counterfactual benchmark that can never restrict; not a description of any major exporter.
     weights: {w_c: 1.0, w_p: 1.0, w_r: 0.0, w_v: 0.0, p_target: 1.10}
     instrument: none
-    source: placeholder for a WTO-disciplined or reliability-focused type
+    source: counterfactual (what if this player were bound to stay open?)
 
 importers:
   passive_importer:

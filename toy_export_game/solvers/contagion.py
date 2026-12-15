@@ -11,6 +11,10 @@ holds:
   round is ≥ θ_peer;
 * optionally, its domestic price in the previous round is ≥ θ_p.
 
+The thresholds and Δ^on can differ by behavior type
+(:class:`~toy_export_game.types.ContagionParams`); the solver's values apply
+where a type sets none.
+
 Once on, a restriction stays on (rounds model escalation within one crisis
 period), so the iteration is monotone and terminates.
 
@@ -40,15 +44,21 @@ class Contagion:
     max_rounds: int = 100
     name: str = "Contagion (threshold)"
 
+    def agent_params(self, game: Game, name: str) -> np.ndarray:
+        """``theta_shock``, ``theta_peer`` or ``delta_on`` per agent: the type's value, else the solver's."""
+        own = [getattr(e.contagion, name, None) for e in game.agent_exporters]
+        return np.array([getattr(self, name) if x is None else x for x in own], float)
+
     def triggers(self, game: Game, delta: np.ndarray) -> np.ndarray:
         n = game.n_agents
-        on = game.shock >= self.theta_shock
+        on = game.shock >= self.agent_params(game, "theta_shock")
+        theta_peer = self.agent_params(game, "theta_peer")
         w = game.export_weights
         restricting = delta > self.delta_min
         for i in range(n):
             others = np.arange(n) != i
             share = (w[others] * restricting[others]).sum() / max(w[others].sum(), 1e-300)
-            if share >= self.theta_peer:
+            if share >= theta_peer[i]:
                 on[i] = True
         if self.theta_price is not None:
             p = game.outcome(delta[None, :]).p_dom[0]
@@ -57,10 +67,11 @@ class Contagion:
 
     def solve(self, game: Game, rng=None) -> Solution:
         d = np.zeros(game.n_agents)
+        delta_on = self.agent_params(game, "delta_on")
         rounds = []
         for r in range(1, self.max_rounds + 1):
             on = self.triggers(game, d) | (d > self.delta_min)
-            new = np.where(on, np.maximum(d, self.delta_on), d)
+            new = np.where(on, np.maximum(d, delta_on), d)
             rounds.append(new.copy())
             if np.array_equal(new, d):
                 return pure_solution(self.name, game, d, True, r, rounds=[x.tolist() for x in rounds])
@@ -84,9 +95,10 @@ class Blended:
     def solve(self, game: Game, rng=None) -> Solution:
         n = game.n_agents
         c = self.contagion
+        delta_on = c.agent_params(game, "delta_on")
         d = np.zeros(n)
         for it in range(1, self.max_iter + 1):
-            reactive = np.where(c.triggers(game, d), c.delta_on, 0.0)
+            reactive = np.where(c.triggers(game, d), delta_on, 0.0)
             br = np.array([game.best_response(i, d)[0] for i in range(n)])
             target = (1 - self.omega) * reactive + self.omega * br
             if np.max(np.abs(target - d)) < self.tol:

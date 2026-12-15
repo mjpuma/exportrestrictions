@@ -25,6 +25,7 @@ from ..metrics import baselines, summarize
 from ..payoffs import Game
 from ..scenarios import stylized_market, stylized_two_commodity_market, typed_symmetric_market
 from ..shocks import ShockSpec
+from ..typology import spread_thresholds
 from ..solvers import (
     BestResponseDynamics, Blended, Contagion, FictitiousPlay, GridNash, LevelK, LogitQRE, NoPolicy, OwnShockRule,
     PriceTakingInsulation, PureNash, RothErev,
@@ -62,6 +63,13 @@ def _with_wr(market, wr):
     from ..markets import Market
 
     ex = [e.with_weights(w_r=wr) for e in market.exporters]
+    return Market(ex, market.importers, market.action, market.t_max)
+
+
+def _with_wm(market, wm):
+    from ..markets import Market
+
+    ex = [e.with_weights(w_m=wm) for e in market.exporters]
     return Market(ex, market.importers, market.action, market.t_max)
 
 
@@ -212,6 +220,60 @@ def exp_dynamics(p, rng):
     return out
 
 
+def exp_crisis_origin(p, rng):
+    """Who restricts when the shortfall starts at home, abroad or everywhere, under every concept."""
+    out = []
+    i = p["player"]
+    for type_name in p["types"]:
+        m = _market(dict(p, retype={p["player_name"]: type_name}))
+        for origin in ("home", "abroad", "everywhere"):
+            for s in p["shocks"]:
+                home = np.arange(m.n) == i
+                shock = np.where({"home": home, "abroad": ~home, "everywhere": np.ones(m.n, bool)}[origin], s, 0.0)
+                g = Game(m, shock, p.get("grid_size", 11))
+                rows, _ = concept_table(g, make_solvers(p["concepts"], p.get("solver_params")), rng, False)
+                for r in rows:
+                    out.append(dict(type=type_name, origin=origin, shock=s, concept=r["label"],
+                                    player_delta=list(r["delta"].values())[i], delta=r["delta"],
+                                    world_price=r["world_price"], amplification=r["amplification"],
+                                    converged=r["converged"]))
+    return out
+
+
+def exp_rivalry(p, rng):
+    out = []
+    for type_name in p["types"]:
+        for wm in p["w_m"]:
+            m = _with_wm(typed_symmetric_market([type_name] * p["n"]), wm)
+            for origin, shock in (("one", _shock(p["n"], {0: p["shock"]})), ("all", p["shock"])):
+                g = Game(m, shock)
+                base = baselines(g, with_unilateral=False)
+                sol = PureNash().solve(g)
+                r = summarize(g, sol, base)
+                out.append(dict(type=type_name, w_m=wm, origin=origin, pw_b0=base.pw_b0, pw_b2=base.pw_b2,
+                                pw_nash=r["world_price"], mean_delta=float(sol.delta.mean()),
+                                n_equilibria=r["n_equilibria"], converged=r["converged"]))
+    return out
+
+
+def exp_threshold_spread(p, rng):
+    """Contagion when exporters of one type have the same or slightly different thresholds."""
+    out = []
+    m = typed_symmetric_market([p["type"]] * p["n"])
+    for sd in p["sd"]:
+        for s in p["shocks"]:
+            sizes, prices = [], []
+            for _ in range(p["n_draws"] if sd > 0 else 1):
+                g = Game(spread_thresholds(m, sd, rng, p["theta_shock"], p["theta_peer"]), s)
+                sol = Contagion(delta_on=p["delta_on"]).solve(g)
+                sizes.append(int((sol.delta > 0.01).sum()))
+                prices.append(sol.pw)
+            out.append(dict(sd=sd, shock=s, mean_restricting=float(np.mean(sizes)),
+                            share_none=float(np.mean(np.array(sizes) == 0)),
+                            share_all=float(np.mean(np.array(sizes) == m.n)), mean_pw=float(np.mean(prices))))
+    return out
+
+
 def exp_shock_tails(p, rng):
     m = _market(p)
     out = {}
@@ -235,7 +297,8 @@ EXPERIMENTS = {
     "concepts": exp_concepts, "type_mix": exp_type_mix, "wr_sweep": exp_wr_sweep, "amp_vs_n": exp_amp_vs_n,
     "amp_vs_lambda": exp_amp_vs_lambda, "cascade_phase": exp_cascade_phase, "share_vs_tax": exp_share_vs_tax,
     "grid_refinement": exp_grid_refinement, "two_commodity": exp_two_commodity, "dynamics": exp_dynamics,
-    "shock_tails": exp_shock_tails,
+    "shock_tails": exp_shock_tails, "crisis_origin": exp_crisis_origin, "rivalry": exp_rivalry,
+    "threshold_spread": exp_threshold_spread,
 }
 
 

@@ -27,6 +27,8 @@ Agent \(i\) **turns on** restriction at intensity \(\Delta^{\mathrm{on}}\) when 
 - peer spillover: \(\mathrm{peer}^{(r)}_i \geq \theta_{\mathrm{peer}}\);
 - optional domestic price: \(p_i^{(r)} \geq \theta_p\).
 
+**Thresholds by type.** \(\theta_s\), \(\theta_{\mathrm{peer}}\) and \(\Delta^{\mathrm{on}}\) can be set per behavior type (`contagion:` in `configs/types.yaml`); the solver's values apply otherwise. `spread_thresholds` draws slightly different thresholds for each exporter around its type's value, so that exporters of one type do not switch on together only because they share a number. Run it many times and report the distribution (`threshold_spread.yaml`).
+
 Once on, restriction does not turn off within the episode (\(\delta_i^{(r+1)} = \max(\delta_i^{(r)}, \Delta^{\mathrm{on}}\) when triggered). Iteration is **monotone** and terminates at a cascade size reported as a metric, not a welfare optimum.
 
 ## Blended reactive–strategic rule

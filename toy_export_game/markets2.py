@@ -113,6 +113,8 @@ class TwoCommodityMarket:
         self.Q_R = np.array([m.production for m in importers], float)
         self.eps_R = np.array([m.eps_d for m in importers], float)
         self.eta_R = pair.xi * pair.rho * self.eps_R
+        if any(e.crisis is not None or e.weights.w_m != 0 for e in exporters[0]):
+            raise NotImplementedError("crisis regimes and the rivalry cost w_m are one-commodity only for now")
         w = [e.weights for e in exporters[0]]
         self.w = {k: np.array([getattr(x, k) for x in w]) for k in ("w_c", "w_p", "w_r", "w_v", "p_target")}
         if np.any(self.A <= 0) or np.any(self.A_R <= self.Q_R):
@@ -282,7 +284,11 @@ class TwoCommodityGame(Game):
 
     market: TwoCommodityMarket
 
-    def agent_welfare(self, out) -> np.ndarray:
+    @property
+    def agent_exporters(self) -> tuple:
+        return tuple(e for row in self.market.exporters for e in row)
+
+    def agent_welfare(self, out, assume_rivals_open: bool = False) -> np.ndarray:
         W = self.market.government_welfare(out)
         return np.concatenate([W] * self.market.G, axis=-1)
 

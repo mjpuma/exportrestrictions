@@ -17,10 +17,11 @@ from importlib import resources
 from pathlib import Path
 from typing import Any, Mapping
 
+import numpy as np
 import yaml
 
 from .markets import Market
-from .types import BehaviorType, Exporter, Importer, Weights
+from .types import BehaviorType, ContagionParams, Crisis, Exporter, Importer, Weights
 
 DEFAULT_TYPES = "default"
 
@@ -41,7 +42,11 @@ def load_types(source: str | Path | Mapping = DEFAULT_TYPES) -> dict[str, Behavi
             spec = dict(spec)
             w = Weights(**spec.pop("weights", {}))
             active = spec.pop("active", role == "exporter")
-            out[name] = BehaviorType(name=name, role=role, weights=w, active=active, **spec)
+            crisis = spec.pop("crisis", None)
+            contagion = spec.pop("contagion", None)
+            out[name] = BehaviorType(name=name, role=role, weights=w, active=active,
+                                     crisis=Crisis(**crisis) if crisis else None,
+                                     contagion=ContagionParams(**contagion) if contagion else None, **spec)
     return out
 
 
@@ -51,7 +56,7 @@ def make_exporter(name: str, t: BehaviorType, production: float, exports: float,
         raise ValueError(f"{name}: type {t.name} is not an exporter type")
     w = replace(t.weights, **{k: v for k, v in override.items() if k in Weights.__dataclass_fields__})
     instrument = override.get("instrument", t.instrument)
-    return Exporter(name, production, exports, eps_d, w, instrument, t.name)
+    return Exporter(name, production, exports, eps_d, w, instrument, t.name, t.crisis, t.contagion)
 
 
 def make_importer(name: str, t: BehaviorType, consumption: float, production: float, eps_d: float = 0.2) -> Importer:
@@ -85,6 +90,30 @@ def build_market(cfg: Mapping, types: Mapping[str, BehaviorType] | None = None) 
         prod = p["consumption"] - (total_x - other_net) if p["production"] == "auto" else p["production"]
         im.append(make_importer(p["name"], _type(types, p["type"]), p["consumption"], prod, p.get("eps_d", 0.2)))
     return Market(ex, im, cfg.get("action", "share"), cfg.get("t_max", 1.0))
+
+
+def spread_thresholds(market: Market, sd: float, rng: np.random.Generator, theta_shock: float = 0.10,
+                      theta_peer: float = 0.25) -> Market:
+    """One draw of a market whose contagion thresholds vary within each type.
+
+    Each exporter's thresholds are its type's values (or the given defaults)
+    times independent exp(N(0, sd)) factors, so the type value is the median.
+    Exporters of one type then do not switch on together merely because they
+    share a number. Draws above 1 are set to 1; a type value above 1 ("never
+    by this trigger") is kept as it is.
+    """
+    def draw(x):
+        return x if x > 1 else min(1.0, float(x * np.exp(rng.normal(0.0, sd))))
+
+    ex = []
+    for e in market.exporters:
+        c = e.contagion or ContagionParams()
+        ex.append(replace(e, contagion=replace(
+            c,
+            theta_shock=draw(theta_shock if c.theta_shock is None else c.theta_shock),
+            theta_peer=draw(theta_peer if c.theta_peer is None else c.theta_peer),
+        )))
+    return Market(ex, market.importers, market.action, market.t_max)
 
 
 def type_mix(market: Market) -> dict[str, float]:
