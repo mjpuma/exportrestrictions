@@ -23,6 +23,10 @@
   margin-top: 0.35rem;
   color: var(--md-default-fg-color--light);
 }
+.cs-buildup-panels--four figure {
+  flex: 1 1 11rem;
+  max-width: 13rem;
+}
 
 /* Home/overview explainer figure */
 .md-typeset img.cs-explainer,

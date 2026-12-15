@@ -29,9 +29,9 @@ s_i \in \arg\max_{s_i'} u_i(s_i', s_{-i}).
 **Worked 2×2 example (Restrict / Open).** Rows are player 1, columns player 2; cell \((a_1,a_2)\) lists \((u_1,u_2)\). If player 2 plays O, player 1 compares \(u_1(R,O)\) versus \(u_1(O,O)\) and best-responds with the larger payoff (ties allow either). Nash requires **mutual** best responses at the same cell. In the full model, actions are continuous shares on a grid; pure Nash is a vector \(\Delta^\ast\) that clears \(p_w\) with no profitable unilateral move.
 
 <p align="center">
-  <img src="docs/assets/panel-nash-pure.png" class="cs-explainer" alt="Pure Nash: mutual best responses in a 2×2 Restrict/Open sketch." width="320">
+  <img src="docs/assets/panel-nash-pure.png" class="cs-explainer" alt="Panel 1. Pure Nash equilibrium — mutual best responses in a 2×2 sketch." width="320">
 </p>
-<p align="center"><em>Pure Nash — no profitable unilateral deviation.</em></p>
+<p align="center"><em>Panel 1 — Pure Nash equilibrium. No one can do better by changing only their own policy, given everyone else.</em></p>
 
 ## 3. Mixed Nash: randomization and indifference
 
@@ -53,11 +53,13 @@ In a **mixed-strategy Nash equilibrium**, every pure action in the **support** o
 Interior mixed Nash requires \(\mathbb{E}[u_1 \mid R] = \mathbb{E}[u_1 \mid O]\) (one equation in \(q\)); player 2 must be indifferent when 1 mixes with \(p\), giving a second equation in \(p\).
 
 <p align="center">
-  <img src="docs/assets/panel-nash-mixed.png" class="cs-explainer" alt="Mixed Nash: indifference pins mixing probabilities p and q." width="320">
+  <img src="docs/assets/panel-nash-mixed.png" class="cs-explainer" alt="Panel 2. Mixed-strategy Nash — randomize over restrict vs. open shares." width="320">
 </p>
-<p align="center"><em>Mixed Nash — randomization keeps opponents indifferent on the support.</em></p>
+<p align="center"><em>Panel 2 — Mixed-strategy Nash. Governments may randomize over restrict vs. open export shares.</em></p>
 
 For \(N>2\) players the toy can trace mixed equilibria via the large-\(\lambda\) limit of [logit QRE](approach-qre.md) with an \(\varepsilon\)-Nash certificate; not every mixed equilibrium is guaranteed found.
+
+**Panel 3** on the [overview](README.md#modeling-portfolio) (export-restriction game cartoon) maps Nash payoffs onto harvest shock, insulation and revenue motives, and world-price amplification.
 
 ## 4. Where the benchmark strains in crises
 
@@ -70,6 +72,6 @@ Several familiar objections bite hardest when harvests fail and trade policy cas
 None of this makes Nash useless. It marks **when** to treat pure Nash as a descriptive claim versus a **mechanical** mapping from stated payoffs to one mutual best-response profile. The [alternative approaches](README.md#modeling-portfolio) relax different parts of that story while holding payoffs fixed.
 
 <p align="center">
-  <img src="docs/assets/panel-critique-crises.png" class="cs-explainer" alt="Small-world Nash assumptions versus crisis large-world and fat-tail shocks." width="360">
+  <img src="docs/assets/panel-critique-crises.png" class="cs-explainer" alt="Panel 4. Crisis critique — small-world Nash versus large-world food crisis." width="360">
 </p>
-<p align="center"><em>Crisis critique — assumptions versus spikes (why we compare concepts).</em></p>
+<p align="center"><em>Panel 4 — Crisis critique (not small-world Nash). Well-defined payoffs and common knowledge strain; tails and feedback matter.</em></p>

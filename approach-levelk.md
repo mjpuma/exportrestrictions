@@ -24,6 +24,6 @@ The reported **level-\(k\)** outcome is \(a^{(k)} = (a_1^{(k)}, \ldots, a_n^{(k)
 **Insulator-only types:** when welfare reduces to a dominant domestic price target, level-\(k\) with large \(k\) coincides with [Nash](approach-nash.md) and price-taking insulation (B2)—a useful diagnostic that the strategic **part** of amplification is zero regardless of depth.
 
 <p align="center">
-  <img src="docs/assets/panel-levelk.png" class="cs-explainer" alt="Level-k ladder: each step best-responds to everyone one level below." width="320">
+  <img src="docs/assets/panel-levelk.png" class="cs-explainer" alt="Panel 7. Level-k reasoning." width="320">
 </p>
-<p align="center"><em>Level-k — nested best responses, finite depth.</em></p>
+<p align="center"><em>Panel 7 — Level-k reasoning. Each step best-responds to everyone playing one level below.</em></p>

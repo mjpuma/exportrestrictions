@@ -39,6 +39,6 @@ q_i(k) \leftarrow (1-\phi)\, q_i(k) + \pi_i,
 with forgetting \(\phi\) and local experimentation \(\varepsilon\) (Roth and Erev 1995; Erev and Roth 1998). Play need not converge to Nash; **noise in learning** can raise world prices in headline runs.
 
 <p align="center">
-  <img src="docs/assets/panel-learning.png" class="cs-explainer" alt="Learning dynamics: iterated best response, fictitious play, and Roth-Erev propensities." width="320">
+  <img src="docs/assets/panel-learning.png" class="cs-explainer" alt="Panel 8. Learning and adaptive dynamics." width="320">
 </p>
-<p align="center"><em>Adaptive dynamics — grope toward responses within a crisis period.</em></p>
+<p align="center"><em>Panel 8 — Learning and adaptive dynamics. Iterated adjustment within a crisis period, not necessarily Nash at once.</em></p>

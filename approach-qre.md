@@ -22,6 +22,6 @@ Profile \(\sigma\) is a **logit QRE** if the display above holds for every playe
 **2×2 intuition.** With two actions, logit probabilities are a softmax: the higher-payoff action gets more weight, but the lower-payoff action still receives positive probability when \(\lambda\) is finite. That can **restrict exports** even when a pure best response would stay open—raising world price through **noise**, not only through strategic reasoning (see [toy results](RESULTS.md)).
 
 <p align="center">
-  <img src="docs/assets/panel-qre.png" class="cs-explainer" alt="Logit QRE: probabilities tilt toward higher payoffs; lambda controls noise versus best response." width="320">
+  <img src="docs/assets/panel-qre.png" class="cs-explainer" alt="Panel 6. Logit QRE (quantal response)." width="320">
 </p>
-<p align="center"><em>Logit QRE — noisy best response; \(\lambda\) pins sharpness.</em></p>
+<p align="center"><em>Panel 6 — Logit QRE (quantal response). Probabilities tilt toward higher payoffs; \(\lambda\) pins how sharp best response is.</em></p>

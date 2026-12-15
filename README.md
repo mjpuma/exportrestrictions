@@ -28,42 +28,54 @@ This repository is a **portfolio of modeling approaches** for the same strategic
 | Alternative | Learning and adaptive dynamics | [Learning](approach-learning.md) | `learning.py` |
 | Alternative | Threshold contagion (imitation spillovers) | [Contagion](approach-contagion.md) | `contagion.py` |
 
-**Nash** is the **benchmark**: mutual best responses on stated payoffs. **QRE**, **level-k**, **learning**, and **contagion** are **alternatives** that relax different parts of the Nash story (noise, depth, adjustment, thresholds) while holding welfare payoffs fixed. Each linked page develops the equations and includes a tutorial cartoon.
+**Nash** is the **benchmark**: mutual best responses on stated payoffs. **QRE**, **level-k**, **learning**, and **contagion** are **alternatives** that relax different parts of the Nash story (noise, depth, adjustment, thresholds) while holding welfare payoffs fixed. Each linked page develops the equations and includes a tutorial cartoon. Portfolio cartoons are numbered **Panels 1–9** (the same numbers printed in the artwork).
 
 The **Python toy explores all of them**: `python -m toy_export_game.experiments.run --all --out results` solves the same `Game` under every concept and reports price amplification \(\mathcal{A}=(p_w^c-1)/(p_w^{B0}-1)\) per concept \(c\) ([toy results](results.md)). Baselines B0 (no policy), B1 (own-shock rule), and B2 (price-taking insulation) sit alongside the portfolio for decomposition ([economic rationale](rationale.md)).
 
-<p align="center">
-  <img src="docs/assets/panel-multi-concept.png" class="cs-explainer" alt="One payoff tensor solved by Nash benchmark, QRE, level-k, learning, contagion, and baselines B0–B2." width="360">
-</p>
-<p align="center"><em>Same payoffs — benchmark plus alternatives (see linked pages for each).</em></p>
-
 <div class="cs-buildup-panels">
   <figure>
-    <a href="approach-nash.md"><img src="docs/assets/panel-nash-pure.png" alt="Pure Nash — link to Nash benchmark page."></a>
-    <figcaption><a href="approach-nash.md">Nash (benchmark)</a></figcaption>
+    <a href="approach-nash.md#2-pure-nash-best-responses-and-no-profitable-deviation"><img src="docs/assets/panel-nash-pure.png" alt="Panel 1. Pure Nash equilibrium."></a>
+    <figcaption>Panel 1 — <a href="approach-nash.md">Pure Nash</a></figcaption>
   </figure>
   <figure>
-    <a href="approach-qre.md"><img src="docs/assets/panel-qre.png" alt="Logit QRE — link to QRE page."></a>
-    <figcaption><a href="approach-qre.md">QRE</a></figcaption>
+    <a href="approach-nash.md#3-mixed-nash-randomization-and-indifference"><img src="docs/assets/panel-nash-mixed.png" alt="Panel 2. Mixed-strategy Nash."></a>
+    <figcaption>Panel 2 — <a href="approach-nash.md">Mixed Nash</a></figcaption>
   </figure>
   <figure>
-    <img src="docs/assets/panel-export-game.png" alt="Export-restriction game with shock and welfare weights.">
-    <figcaption>Export game</figcaption>
+    <img src="docs/assets/panel-export-game.png" alt="Panel 3. Export-restriction game.">
+    <figcaption>Panel 3 — Export game</figcaption>
   </figure>
 </div>
+<p align="center"><em>Panel 3 — Harvest shock + government payoffs → strategic export restrictions and world price amplification.</em></p>
 
 <div class="cs-buildup-panels">
   <figure>
-    <a href="approach-levelk.md"><img src="docs/assets/panel-levelk.png" alt="Level-k — link to level-k page."></a>
-    <figcaption><a href="approach-levelk.md">Level-k</a></figcaption>
+    <a href="approach-nash.md#4-where-the-benchmark-strains-in-crises"><img src="docs/assets/panel-critique-crises.png" alt="Panel 4. Crisis critique (not small-world Nash)."></a>
+    <figcaption>Panel 4 — <a href="approach-nash.md">Crisis critique</a></figcaption>
   </figure>
   <figure>
-    <a href="approach-learning.md"><img src="docs/assets/panel-learning.png" alt="Learning dynamics — link to learning page."></a>
-    <figcaption><a href="approach-learning.md">Learning</a></figcaption>
+    <img src="docs/assets/panel-multi-concept.png" alt="Panel 5. Same payoffs, many solution concepts.">
+    <figcaption>Panel 5 — Portfolio hub</figcaption>
+  </figure>
+</div>
+<p align="center"><em>Panel 5 — Same payoffs, many solution concepts. Stress-test amplification across concepts—not Nash hard-wired.</em></p>
+
+<div class="cs-buildup-panels cs-buildup-panels--four">
+  <figure>
+    <a href="approach-qre.md"><img src="docs/assets/panel-qre.png" alt="Panel 6. Logit QRE (quantal response)."></a>
+    <figcaption>Panel 6 — <a href="approach-qre.md">QRE</a></figcaption>
   </figure>
   <figure>
-    <a href="approach-contagion.md"><img src="docs/assets/panel-contagion.png" alt="Threshold contagion — link to contagion page."></a>
-    <figcaption><a href="approach-contagion.md">Contagion</a></figcaption>
+    <a href="approach-levelk.md"><img src="docs/assets/panel-levelk.png" alt="Panel 7. Level-k reasoning."></a>
+    <figcaption>Panel 7 — <a href="approach-levelk.md">Level-k</a></figcaption>
+  </figure>
+  <figure>
+    <a href="approach-learning.md"><img src="docs/assets/panel-learning.png" alt="Panel 8. Learning and adaptive dynamics."></a>
+    <figcaption>Panel 8 — <a href="approach-learning.md">Learning</a></figcaption>
+  </figure>
+  <figure>
+    <a href="approach-contagion.md"><img src="docs/assets/panel-contagion.png" alt="Panel 9. Threshold contagion (imitation spillovers)."></a>
+    <figcaption>Panel 9 — <a href="approach-contagion.md">Contagion</a></figcaption>
   </figure>
 </div>
 
@@ -71,13 +83,13 @@ The **Python toy explores all of them**: `python -m toy_export_game.experiments.
   <img src="docs/assets/export-game-detail.png" class="cs-explainer" alt="Detailed cartoon of the export-restriction game: exporter and importer players, welfare payoffs, harvest shock, restrict versus stay-open choices, world price clearing, and amplification versus the no-policy baseline B0.">
 </p>
 
-<p align="center"><em>Players and payoffs → shock → restrict or stay open → world price → amplification vs. baseline B0.</em></p>
+<p align="center"><em>Detail figure — players and payoffs → shock → restrict or stay open → world price → amplification vs. baseline B0 (extends Panel 3).</em></p>
 
 <p align="center">
   <img src="docs/assets/explainer-flow.png" class="cs-explainer" alt="Cartoon flow: harvest shock, then governments choose export restrictions, world grain price rises, and joint action amplifies the price move and can cascade relative to the no-policy baseline B0." width="720">
 </p>
 
-<p align="center"><em>Harvest shock → governments restrict exports → world price rises → amplification and cascade (versus baseline B0, no policy).</em></p>
+<p align="center"><em>Flow figure — harvest shock → restrictions → world price → cascade vs. baseline B0 (unnumbered; narrative companion to Panels 3–5).</em></p>
 
 - **Market.** One commodity, N exporters and one or more importers clear a
   world price. A two-commodity version couples wheat and maize through the

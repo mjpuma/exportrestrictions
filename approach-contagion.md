@@ -33,6 +33,6 @@ Once on, restriction does not turn off within the episode (\(\delta_i^{(r+1)} = 
 iterated with damping to a fixed point (\(\omega=0\) pure contagion, \(\omega=1\) best-response dynamics).
 
 <p align="center">
-  <img src="docs/assets/panel-contagion.png" class="cs-explainer" alt="Threshold contagion: restrict when shock or peer share crosses thresholds." width="320">
+  <img src="docs/assets/panel-contagion.png" class="cs-explainer" alt="Panel 9. Threshold contagion (imitation spillovers)." width="320">
 </p>
-<p align="center"><em>Contagion — thresholds and peer imitation, not Nash optimization.</em></p>
+<p align="center"><em>Panel 9 — Threshold contagion (imitation spillovers). Restrict when peers or shock cross thresholds — not a welfare optimum.</em></p>
