@@ -35,14 +35,21 @@ DOCS_LINK_FIXUPS = (
 )
 
 
-def prepare_for_mkdocs(text: str) -> str:
+def prepare_for_mkdocs(text: str, *, site_page: str) -> str:
     for old, new in DOCS_LINK_FIXUPS:
         text = text.replace(old, new)
+    # MkDocs directory URLs serve nested pages at e.g. approach-qre/index.html;
+    # images must be relative to that URL (../assets/), not docs/assets/ or assets/.
+    if site_page != "index.md":
+        text = text.replace('src="assets/', 'src="../assets/')
+        text = text.replace('src="docs/assets/', 'src="../assets/')
+        text = text.replace("](assets/", "](../assets/")
+        text = text.replace("](docs/assets/", "](../assets/")
     return text
 
 
 for src, dst in PAGES.items():
-    text = prepare_for_mkdocs((ROOT / src).read_text(encoding="utf-8"))
+    text = prepare_for_mkdocs((ROOT / src).read_text(encoding="utf-8"), site_page=dst)
     (ROOT / "docs" / dst).write_text(text, encoding="utf-8")
 for name in ("LICENSE", "LICENSE-CC-BY-4.0.md"):
     shutil.copyfile(ROOT / name, ROOT / "docs" / name)
