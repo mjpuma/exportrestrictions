@@ -10,10 +10,10 @@
 
 ## Definition used in the toy
 
-Let \(a_i^{(m)}\) be the action (restriction share or grid index) of player \(i\) at level \(m\).
+Let \(a_i^{(m)}\) be the action (restriction share or grid index) of exporter \(i\) at level \(m\).
 
 - **Level 0:** anchor profile \(a^{(0)}\)—either all zeros (B0-style) or uniform randomization over the grid.
-- **Level \(m \ge 1\):** each player \(i\) chooses a best response to the belief that **every** opponent plays \(a_{-i}^{(m-1)}\):
+- **Level \(m \ge 1\):** each government \(i\) chooses a best response to the belief that **every** opponent plays \(a_{-i}^{(m-1)}\):
 
 \[
 a_i^{(m)} \in \arg\max_{a_i} W_i(a_i, a_{-i}^{(m-1)}).
@@ -24,7 +24,7 @@ a_i^{(m)} \in \arg\max_{a_i} W_i(a_i, a_{-i}^{(m-1)}).
 </p>
 <p align="center"><em>Intuition — level-\(k\) chain: each level best-responds to the profile one step below (numeric path is illustrative; the toy computes \(a^{(k)}\) from payoffs and the level-0 anchor).</em></p>
 
-The reported **level-\(k\)** outcome is \(a^{(k)} = (a_1^{(k)}, \ldots, a_n^{(k)})\) with common depth \(k\) across players (Nagel 1995; Stahl and Wilson 1995).
+The reported **level-\(k\)** outcome is \(a^{(k)} = (a_1^{(k)}, \ldots, a_n^{(k)})\) with common depth \(k\) across governments (Nagel 1995; Stahl and Wilson 1995).
 
 **Insulator-only types:** when welfare reduces to a dominant domestic price target, level-\(k\) with large \(k\) coincides with [Nash](approach-nash.md) and price-taking insulation (B2)—a useful diagnostic that the strategic **part** of amplification is zero regardless of depth.
 

@@ -10,7 +10,7 @@
 
 ## Best-response dynamics
 
-Let \(\Delta_i^{(r)}\) be player \(i\)'s restriction share after round \(r\). Simultaneous update with inertia \(\iota \in [0,1)\):
+Let \(\Delta_i^{(r)}\) be exporter \(i\)'s restriction share after round \(r\). Simultaneous update with inertia \(\iota \in [0,1)\):
 
 \[
 \Delta_i^{(r+1)} = \iota\, \Delta_i^{(r)} + (1-\iota)\, \mathrm{BR}_i\big(\Delta_{-i}^{(r)}\big),
@@ -19,13 +19,13 @@ Let \(\Delta_i^{(r)}\) be player \(i\)'s restriction share after round \(r\). Si
 <p align="center">
   <img src="docs/assets/intuition-learning.png" class="cs-intuition" alt="Intuition: restriction share moving toward best response over rounds with inertia." width="460">
 </p>
-<p align="center"><em>Intuition — one player’s share crawls toward \(\mathrm{BR}\) when updates are damped by inertia \(\iota\) (illustrative \(\iota=0.5\)).</em></p>
+<p align="center"><em>Intuition — one government’s restriction share crawls toward \(\mathrm{BR}\) when updates are damped by inertia \(\iota\) (illustrative \(\iota=0.5\)).</em></p>
 
 where \(\mathrm{BR}_i\) is the continuous best response on the grid given others' shares and cleared \(p_w\). The solver flags convergence or **cycles**.
 
 ## Fictitious play
 
-On the discrete grid, each player maintains counts \(n_i(k)\) of past plays of grid index \(k\) by others (empirical frequencies \(\hat\sigma_{-i}\)). Each round,
+On the discrete grid, each government maintains counts \(n_i(k)\) of past plays of grid index \(k\) by others (empirical frequencies \(\hat\sigma_{-i}\)). Each round,
 
 \[
 a_i^{(r)} \in \arg\max_{k} \bar u_i\big(k, \hat\sigma_{-i}^{(r)}\big),
@@ -35,7 +35,7 @@ and counts update. The reported mixed outcome is the **time-averaged** frequency
 
 ## Roth–Erev reinforcement
 
-Each player holds **propensities** \(q_i(k)\) over grid actions. Action \(k\) is chosen with probability \(q_i(k) / \sum_{k'} q_i(k')\). After realized payoff \(\pi_i\) (shifted non-negative and scaled by the payoff range),
+Each government holds **propensities** \(q_i(k)\) over grid actions. Action \(k\) is chosen with probability \(q_i(k) / \sum_{k'} q_i(k')\). After realized payoff \(\pi_i\) (shifted non-negative and scaled by the payoff range),
 
 \[
 q_i(k) \leftarrow (1-\phi)\, q_i(k) + \pi_i,

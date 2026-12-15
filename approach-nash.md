@@ -29,9 +29,9 @@ s_i \in \arg\max_{s_i'} u_i(s_i', s_{-i}).
 <p align="center">
   <img src="docs/assets/intuition-nash-pure.png" class="cs-intuition" alt="Intuition: 2×2 payoffs with mutual best-response cell shaded." width="420">
 </p>
-<p align="center"><em>Intuition — pure Nash: at the shaded cell, neither player gains by moving to another row or column alone.</em></p>
+<p align="center"><em>Intuition — pure Nash: at the shaded cell, neither government gains by moving to another row or column alone (Government A = rows, Government B = columns, as in the cartoons).</em></p>
 
-**Worked 2×2 example (Restrict / Open).** Rows are player 1, columns player 2; cell \((a_1,a_2)\) lists \((u_1,u_2)\). If player 2 plays O, player 1 compares \(u_1(R,O)\) versus \(u_1(O,O)\) and best-responds with the larger payoff (ties allow either). Nash requires **mutual** best responses at the same cell. In the full model, actions are continuous shares on a grid; pure Nash is a vector \(\Delta^\ast\) that clears \(p_w\) with no profitable unilateral move.
+**Worked 2×2 example (Restrict / Open).** Rows are **Government A**, columns **Government B**; cell \((a_A,a_B)\) lists \((u_A,u_B)\). If Government B plays O, Government A compares \(u_A(R,O)\) versus \(u_A(O,O)\) and best-responds with the larger payoff (ties allow either). Nash requires **mutual** best responses at the same cell. In the full model, actions are continuous shares on a grid; pure Nash is a vector \(\Delta^\ast\) that clears \(p_w\) with no profitable unilateral move.
 
 <p align="center">
   <img src="docs/assets/panel-nash-pure.png" class="cs-explainer" alt="Panel 1. Pure Nash equilibrium — mutual best responses in a 2×2 sketch." width="320">
@@ -48,19 +48,19 @@ A **mixed strategy** \(\sigma_i\) is a distribution over pure actions with \(\su
 
 In a **mixed-strategy Nash equilibrium**, every pure action in the **support** of \(\sigma_i\) (played with positive probability) yields the same expected payoff against \(\sigma_{-i}\)—the **indifference** condition.
 
-**Same 2×2 with mixing.** Let player 1 play R with probability \(p\) and player 2 play R with probability \(q\). If player 2 mixes with \(q\), player 1's expected payoffs are
+**Same 2×2 with mixing.** Let Government A play R with probability \(p\) and Government B play R with probability \(q\). If Government B mixes with \(q\), Government A's expected payoffs are
 
 \[
-\mathbb{E}[u_1 \mid R] = q\,u_1(R,R) + (1-q)\,u_1(R,O), \quad
-\mathbb{E}[u_1 \mid O] = q\,u_1(O,R) + (1-q)\,u_1(O,O).
+\mathbb{E}[u_A \mid R] = q\,u_A(R,R) + (1-q)\,u_A(R,O), \quad
+\mathbb{E}[u_A \mid O] = q\,u_A(O,R) + (1-q)\,u_A(O,O).
 \]
 
-Interior mixed Nash requires \(\mathbb{E}[u_1 \mid R] = \mathbb{E}[u_1 \mid O]\) (one equation in \(q\)); player 2 must be indifferent when 1 mixes with \(p\), giving a second equation in \(p\).
+Interior mixed Nash requires \(\mathbb{E}[u_A \mid R] = \mathbb{E}[u_A \mid O]\) (one equation in \(q\)); Government B must be indifferent when A mixes with \(p\), giving a second equation in \(p\).
 
 <p align="center">
-  <img src="docs/assets/intuition-nash-mixed.png" class="cs-intuition" alt="Intuition: expected payoffs to Restrict vs Open cross at indifference q star." width="460">
+  <img src="docs/assets/intuition-nash-mixed.png" class="cs-intuition" alt="Intuition: Government A expected payoffs Restrict vs Open cross at q star when B mixes." width="460">
 </p>
-<p align="center"><em>Intuition — mixed Nash: interior mixing needs both pure actions equally good, so the expected-payoff lines cross at \(q^\ast\).</em></p>
+<p align="center"><em>Intuition — mixed Nash for Government A when B mixes with \(q\): both pure actions must be equally good, so the expected-payoff lines cross at \(q^\ast\).</em></p>
 
 <p align="center">
   <img src="docs/assets/panel-nash-mixed.png" class="cs-explainer" alt="Panel 2. Mixed-strategy Nash — randomize over restrict vs. open shares." width="320">

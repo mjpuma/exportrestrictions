@@ -64,19 +64,19 @@ def plot_nash_pure() -> None:
 def plot_nash_mixed() -> None:
     """Indifference: expected payoffs equal where mixed strategy mixes."""
     plt.rcParams.update(STYLE)
-    # Stylized 2×2: player 1 mixes on R/O when 2 mixes with q.
+    # Stylized 2×2: Government A mixes on R/O when B mixes with q.
     u_rr, u_ro, u_or, u_oo = 3.0, 1.0, 4.0, 2.0
     q = np.linspace(0, 1, 200)
     e_r = q * u_rr + (1 - q) * u_ro
     e_o = q * u_or + (1 - q) * u_oo
     fig, ax = plt.subplots(figsize=(4.8, 3.2))
-    ax.plot(q, e_r, label=r"$\mathbb{E}[u_1 \mid R]$", color="#1f4e79", lw=2)
-    ax.plot(q, e_o, label=r"$\mathbb{E}[u_1 \mid O]$", color="#c45c26", lw=2)
+    ax.plot(q, e_r, label=r"$\mathbb{E}[u_A \mid R]$", color="#1f4e79", lw=2)
+    ax.plot(q, e_o, label=r"$\mathbb{E}[u_A \mid O]$", color="#c45c26", lw=2)
     cross = np.argmin(np.abs(e_r - e_o))
     ax.axvline(q[cross], color="#666", ls="--", lw=1, alpha=0.8)
     ax.text(q[cross] + 0.03, (e_r[cross] + e_o[cross]) / 2, r"$q^*$", fontsize=10)
-    ax.set_xlabel(r"Opponent mix $q$ on Restrict")
-    ax.set_ylabel("Player 1 expected payoff")
+    ax.set_xlabel(r"Government B mix $q$ on Restrict")
+    ax.set_ylabel("Government A expected payoff")
     ax.set_title("Mixed Nash: indifference where curves cross")
     ax.legend(loc="best", frameon=False)
     _save(fig, "intuition-nash-mixed.png")
